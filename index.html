@@ -1,19 +1,274 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07070c"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><title>Dark Realm — Skill Tree</title>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111a2b">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><title>LifeOS — Your Personal Progress</title>
 <style>
-:root{color-scheme:dark;--bg:#07070c;--panel:#11111b;--line:#393447;--purple:#b69cff;--pink:#ff658b;--gold:#f4c76b;--green:#66e6ad;--muted:#9994a9;--white:#f4f0ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 35%,#211b32 0%,#0b0a12 42%,#07070c 78%);color:var(--white);font:14px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}.app{max-width:1000px;margin:auto;padding:14px 12px 40px}.head{display:flex;justify-content:space-between;align-items:center;gap:8px}.logo{font-size:22px;font-weight:1000;letter-spacing:2px}.logo em{font-style:normal;color:var(--purple)}.sub{font-size:9px;letter-spacing:2px;color:var(--muted)}.stats{display:flex;gap:7px}.stat{background:#171521;border:1px solid #373244;border-radius:11px;padding:7px 10px;text-align:center;min-width:62px}.stat small{display:block;color:var(--muted);font-size:9px}.stat b{font-size:16px}.toolbar{display:flex;gap:7px;margin:13px 0}.tool{border:1px solid #423a52;background:#171521;color:var(--white);padding:8px 11px;border-radius:10px;font-size:11px}.tool.primary{background:#6a4ba0;border-color:#9d80d2}.mapbox{position:relative;border:1px solid #393346;border-radius:18px;background:radial-gradient(circle at center,#191528 0%,#0e0d16 52%,#0a0910 100%);overflow:hidden;min-height:570px;box-shadow:0 20px 70px #0008}.maptitle{position:absolute;z-index:2;left:13px;top:12px;font-size:10px;letter-spacing:2px;color:#aaa3bd}.hint{position:absolute;z-index:2;right:12px;top:12px;color:#8f899e;font-size:10px;text-align:right}.map{width:100%;height:570px;display:block;touch-action:pan-y}.links line{stroke:#64577d;stroke-width:2;opacity:.72}.links line.locked{stroke:#34313e;stroke-dasharray:4 6;opacity:.55}.links line.done{stroke:var(--green);opacity:.9}.node{cursor:pointer;outline:none}.node circle{fill:#191626;stroke:#8e79b9;stroke-width:2.2;filter:drop-shadow(0 0 7px #a78bfa35)}.node text{fill:#eee8ff;font-size:10px;font-weight:750;text-anchor:middle;pointer-events:none}.node .emoji{font-size:17px}.node .tiny{font-size:8px;fill:#b7afc9}.node.locked circle{fill:#111018;stroke:#4a4554;opacity:.8}.node.locked text{fill:#777183}.node.done circle{fill:#123127;stroke:var(--green)}.node.selected circle{stroke:var(--gold);stroke-width:4;filter:drop-shadow(0 0 10px #f4c76b99)}.avatar .body{fill:#242131;stroke:#a99ac9;stroke-width:1.7}.avatar .glow{fill:#a78bfa;opacity:.12}.avatar text{fill:#c9bddf;text-anchor:middle;font-size:9px;letter-spacing:1px}.panel{margin-top:12px;border:1px solid #393346;border-radius:16px;background:linear-gradient(145deg,#171521,#101018);padding:14px}.panel h2{font-size:17px;margin:3px 0 6px}.muted{color:var(--muted);font-size:12px;line-height:1.5}.tag{display:inline-block;border:1px solid #64527f;background:#a78bfa17;color:#d8c7ff;border-radius:30px;padding:4px 8px;font-size:9px;font-weight:900;letter-spacing:1px}.task{margin-top:10px;padding:12px;border-radius:12px;background:#0a0a11;border:1px solid #302c3b;line-height:1.55}.task strong{color:#e6d9ff}.actions{display:flex;gap:8px;margin-top:10px}.btn{border:1px solid #9376c5;background:linear-gradient(110deg,#7654ac,#503577);color:white;border-radius:10px;padding:11px 14px;font-weight:850;flex:1}.btn:disabled{opacity:.4}.btn.alt{background:#191823;border-color:#494455}.small{font-size:10px;color:var(--muted);margin-top:9px}.hidden{display:none!important}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#272035;border:1px solid #8d75b4;border-radius:12px;padding:10px 14px;z-index:10;display:none}.installbar{font-size:11px;color:#c4bad8;margin:9px 2px}.installbar button{margin-left:8px}.legend{display:flex;gap:12px;flex-wrap:wrap;margin:10px 2px;color:#aaa3b5;font-size:10px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:#8e79b9}.dot.done{background:var(--green)}.dot.lock{background:#4a4554}.dot.sel{background:var(--gold)}
-@media(max-width:520px){.mapbox{min-height:510px}.map{height:510px}.stat{min-width:54px;padding:6px}.logo{font-size:18px}.hint{max-width:130px}.toolbar{flex-wrap:wrap}}
-</style></head><body><main class="app">
-<header class="head"><div><div class="sub">YOUR PERSONAL RPG PROGRESSION</div><div class="logo">DARK <em>REALM</em></div></div><div class="stats"><div class="stat"><small>XP</small><b id="xp">0</b></div><div class="stat"><small>LEVEL</small><b id="level">1</b></div><div class="stat"><small>CLEARED</small><b id="done">0</b></div></div></header>
-<div class="toolbar"><button class="tool primary" id="home">⌂ Ana harita</button><button class="tool" id="install" hidden>＋ Uygulamayı yükle</button><button class="tool" id="backup">Yedek al</button><button class="tool" id="restore">Yedek yükle</button><input id="file" type="file" accept="application/json" hidden></div>
-<div class="installbar" id="installHelp">Telefona yüklemek için: tarayıcı menüsü ⋮ → “Uygulamayı yükle” veya “Ana ekrana ekle”.</div>
-<div class="mapbox"><div class="maptitle" id="maptitle">WORLD TREE / MAIN PATH</div><div class="hint">Düğümlere dokun<br>Haritayı keşfet</div><svg class="map" id="map" viewBox="0 0 360 570" role="img" aria-label="Dallanan beceri ağacı"></svg></div>
-<div class="legend"><span><i class="dot"></i> Açık</span><span><i class="dot done"></i> Tamamlandı</span><span><i class="dot lock"></i> Kilitli</span><span><i class="dot sel"></i> Seçili</span></div>
-<section class="panel" id="detail"><span class="tag">WELCOME</span><h2>Bir düğüm seç</h2><p class="muted">Ortadaki karakter senin. Etrafındaki ana dallara dokunarak beceri ağacını aç. Her dal kendi alt dallarına ayrılır.</p></section>
-<p class="small">İlerleme bu tarayıcıda saklanır. Tarayıcı verilerini temizlemeden önce yedek al. XP boost yok; XP yalnızca tamamlanan görevlerden gelir.</p>
-</main><div class="toast" id="toast"></div>
+:root{
+ --bg:#101827;--panel:#1b273b;--panel2:#202e45;--line:#34445e;--text:#e8edf7;
+ --muted:#91a0b8;--purple:#9b45ec;--purple2:#7138bd;--green:#43d49a;--blue:#54a9ed;
+ --yellow:#e9bd4b;--red:#ef777f;--shadow:0 14px 36px #050a142b;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit} button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr);gap:0}
+.sidebar{background:#1b273a;border:1px solid #34445c;border-radius:14px;margin:4px 0 4px 4px;display:flex;flex-direction:column;min-height:calc(100vh - 8px);position:sticky;top:4px;height:calc(100vh - 8px);overflow:auto}
+.brand{height:78px;display:flex;align-items:center;gap:12px;padding:0 22px;border-bottom:1px solid var(--line);font-weight:800;letter-spacing:.04em;color:#c5a0ff}
+.brand-mark{width:34px;height:34px;border-radius:12px;background:linear-gradient(145deg,#c35aff,#7627dc);display:grid;place-items:center;box-shadow:0 0 24px #9b45ec88;color:white;font-size:18px}
+.mini-profile{margin:16px 14px;padding:14px;background:#172338;border:1px solid #31435e;border-radius:12px}
+.level-row,.statline{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#a9b6ca;letter-spacing:.05em}
+.level-row strong{color:#e7d5ff}.bar{height:7px;background:#35445b;border-radius:99px;overflow:hidden;margin:7px 0 11px}.bar span{display:block;height:100%;border-radius:99px;background:var(--green)}
+.bar.red span{background:var(--red)}.bar.blue span{background:var(--blue)}
+.nav{padding:4px 13px;display:grid;gap:7px}.nav button{border:1px solid #35455f;background:transparent;color:#c4cede;text-align:left;padding:11px 13px;border-radius:10px;display:flex;align-items:center;gap:12px;font-weight:650;font-size:12px;letter-spacing:.025em}
+.nav button:hover,.nav button.active{background:#55308066;border-color:#9854d7;color:#fff}
+.nav .ico{width:18px;text-align:center;font-size:15px}
+.side-bottom{margin-top:auto;padding:14px;border-top:1px solid var(--line);display:grid;gap:9px}
+.primary{border:0;background:linear-gradient(100deg,#a52de5,#762bd4);color:white;border-radius:10px;padding:12px 14px;font-weight:800;box-shadow:0 6px 18px #842be455}
+.side-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.side-shortcuts button{background:#0d1728;color:#c7d1e1;border:1px solid #35445d;border-radius:9px;padding:10px}
+.main{min-width:0;padding:4px 4px 28px}
+.topbar{height:64px;background:#1b273a;border:1px solid #34445c;border-radius:14px;display:flex;align-items:center;gap:14px;padding:0 20px}
+.search{height:38px;max-width:450px;width:100%;background:#33435b;border:1px solid #465873;border-radius:10px;display:flex;align-items:center;padding:0 13px;gap:9px;color:#9eacc1}
+.search input{background:none;border:0;outline:0;color:white;width:100%;min-width:0}.top-actions{margin-left:auto;display:flex;gap:9px}.icon-btn{height:36px;width:40px;border-radius:10px;border:1px solid #40516b;background:#172338;color:#dbe3f0}
+.content{max-width:1450px;margin:22px auto;padding:0 18px}
+.welcome{padding:25px 26px;background:#1b273a;border:1px solid #33445d;border-radius:14px;box-shadow:var(--shadow);margin-bottom:22px}
+.eyebrow{font-family:ui-monospace,SFMono-Regular,monospace;color:#bd8bfa;font-weight:800;letter-spacing:.08em;font-size:15px;text-transform:uppercase}
+.welcome p{margin:8px 0 0;color:#bdc8d8}
+.dashboard{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(280px,.9fr);gap:20px}
+.leftcol,.rightcol{display:grid;align-content:start;gap:20px;min-width:0}
+.panel{background:#1b273a;border:1px solid #33445d;border-radius:14px;padding:22px;box-shadow:var(--shadow);min-width:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
+.panel-title{font-family:ui-monospace,SFMono-Regular,monospace;color:#bd8bfa;font-weight:800;letter-spacing:.07em;text-transform:uppercase;font-size:13px}
+.small-muted{color:var(--muted);font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.stat{border:1px solid #455670;background:#1c2a40;border-radius:12px;padding:14px;min-width:0}
+.stat-icon{height:30px;width:30px;border-radius:9px;display:grid;place-items:center;margin-bottom:10px;background:#235b4b;color:#5ce2ac}
+.stat:nth-child(2) .stat-icon{background:#254c78;color:#70baff}.stat:nth-child(3) .stat-icon{background:#66501e;color:#f4ce61}.stat:nth-child(4) .stat-icon{background:#66501e;color:#f4ce61}
+.stat-label{font-size:10px;color:#aab7cb;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-value{font-size:24px;font-weight:850;margin:4px 0 1px}.stat-foot{font-size:10px;color:#8f9eb5}
+.quest-list{display:grid;gap:13px}
+.quest{border:1px solid #455670;background:#1b2a40;border-radius:12px;padding:15px 16px}
+.quest-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.quest-name{font-weight:750}.quest-desc{color:#aab7ca;font-size:12px;margin-top:3px}
+.pill{display:inline-block;border-radius:99px;padding:3px 8px;font-size:9px;font-weight:850;letter-spacing:.04em;margin-left:6px;vertical-align:2px}
+.high{background:#653748;color:#ff9da7}.medium{background:#655523;color:#f5d46e}.low{background:#24533f;color:#7de4b2}
+.quest-reward{font-size:11px;color:#d7bd68;margin-top:9px;display:flex;gap:13px;flex-wrap:wrap}
+.progress-label{display:flex;justify-content:space-between;color:#9eacc0;font-size:10px;margin-top:11px}
+.progress{height:7px;background:#35455d;border-radius:99px;margin:6px 0 9px;overflow:hidden}.progress span{height:100%;display:block;background:linear-gradient(90deg,#39bd8b,#59e0a9);border-radius:99px}
+.steps{display:grid;gap:4px;color:#aab7ca;font-size:11px}.steps .done{color:#55d59d;text-decoration:line-through}
+.view-btn{border:1px solid #465872;background:#0e1829;color:#dce5f2;border-radius:9px;padding:8px 12px;font-size:10px;font-weight:800}
+.character{text-align:center}
+.avatar{width:82px;height:82px;border-radius:17px;background:linear-gradient(145deg,#b84bff,#7529d6);box-shadow:0 0 28px #9a42ec77;display:grid;place-items:center;margin:2px auto 12px;font-size:36px}
+.char-name{font-size:16px;font-weight:800}.char-sub{color:#bd9be9;font:11px ui-monospace,monospace;margin:4px 0 17px}
+.attributes{display:grid;gap:11px;text-align:left;margin:18px 0}
+.attribute{display:flex;justify-content:space-between;color:#bac6d8;font-size:11px}.attribute b{color:#e7edf7}
+.level-progress{text-align:left;margin-top:17px}.level-progress .bar{height:8px}.equipped{border-top:1px solid #3b4b63;padding-top:15px;margin-top:18px;text-align:left}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.slot{height:72px;background:#34445c;border:1px solid #4a5c76;border-radius:12px;display:grid;place-items:center;color:#9eacc0;font-size:20px}
+.achievement{display:flex;align-items:center;gap:12px;border:1px solid #b49b3b;background:#28344a;border-radius:11px;padding:11px;margin-top:10px}
+.achievement.purple{border-color:#9b58d7}.ach-icon{height:38px;width:38px;border-radius:10px;background:#e2a51d;color:white;display:grid;place-items:center;font-size:19px;box-shadow:0 0 15px #e2a51d66}
+.achievement.purple .ach-icon{background:#8b3de0;box-shadow:0 0 15px #8b3de066}.ach-text{min-width:0;flex:1}.ach-title{font-size:10px;font-weight:850;letter-spacing:.05em}.ach-desc{font-size:10px;color:#aab7ca;margin-top:3px}.ach-meta{font-size:9px;color:#d9bd63;margin-top:4px}
+.mobile-nav{display:none}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#283951;border:1px solid #526782;color:#fff;padding:10px 16px;border-radius:10px;box-shadow:var(--shadow);display:none;z-index:10}
+@media(max-width:1050px){.dashboard{grid-template-columns:minmax(0,1.5fr) minmax(250px,.8fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .app{display:block}.sidebar{display:none}.main{padding:0 0 78px}.topbar{height:58px;border-radius:0 0 13px 13px;padding:0 13px}.search{max-width:none;height:36px}.top-actions .icon-btn:first-child{display:none}
+ .content{padding:0 12px;margin:14px auto}.welcome{padding:18px;margin-bottom:14px}.eyebrow{font-size:13px}.welcome p{font-size:12px}
+ .dashboard{display:flex;flex-direction:column;gap:14px}.leftcol,.rightcol{display:contents}
+ .panel{padding:16px;border-radius:13px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:12px}.stat-value{font-size:21px}
+ .panel.stats-panel{order:1}.panel.quests-panel{order:2}.panel.character-panel{order:3}.panel.achievements-panel{order:4}
+ .rightcol .panel{width:100%}.character{display:grid;grid-template-columns:70px 1fr;column-gap:13px;text-align:left;align-items:center}.avatar{grid-row:1 / span 2;width:66px;height:66px;margin:0;font-size:29px}.char-name{align-self:end}.char-sub{align-self:start;margin:3px 0 0}
+ .attributes,.level-progress,.equipped{grid-column:1/-1}.attributes{margin:15px 0 0}.equipped{margin-top:14px}
+ .mobile-nav{display:grid;position:fixed;z-index:5;bottom:0;left:0;right:0;grid-template-columns:repeat(5,1fr);padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:#172338f5;border-top:1px solid #40516a;backdrop-filter:blur(14px)}
+ .mobile-nav button{background:none;border:0;color:#aab8cd;display:grid;justify-items:center;gap:3px;font-size:9px;padding:4px 1px}.mobile-nav button.active{color:#c58bff}.mobile-nav span:first-child{font-size:17px}
+}
+@media(max-width:390px){.content{padding:0 9px}.panel{padding:13px}.stat-label{font-size:9px}.quest{padding:12px}.top-actions .icon-btn{width:34px}}
+
+/* Integrated Skill Tree */
+#skillPage{display:none}
+.skill-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 13px}
+.skill-tool{border:1px solid #465872;background:#172338;color:#dce5f2;padding:9px 12px;border-radius:9px;font-size:11px;font-weight:750}
+.skill-tool.primary{background:linear-gradient(100deg,#8e45d5,#6135a7);border-color:#a46be2}
+.skill-install-help{font-size:11px;color:var(--muted);margin:0 0 12px}
+.skill-mapbox{position:relative;border:1px solid #3a4962;border-radius:16px;background:radial-gradient(circle at center,#26304a 0%,#182338 55%,#121c2e 100%);overflow:hidden;min-height:570px;box-shadow:var(--shadow)}
+.skill-maptitle{position:absolute;z-index:2;left:14px;top:13px;font-size:10px;letter-spacing:2px;color:#c5b0e9;font-weight:800}
+.skill-hint{position:absolute;z-index:2;right:13px;top:13px;color:#aebbd0;font-size:10px;text-align:right}
+.skill-map{width:100%;height:570px;display:block;touch-action:pan-y}
+.skill-links line{stroke:#8790ad;stroke-width:2;opacity:.72}
+.skill-links line.done{stroke:var(--green);opacity:.95}
+.skill-node{cursor:pointer;outline:none}
+.skill-node circle{fill:#202d45;stroke:#a58bce;stroke-width:2.2;filter:drop-shadow(0 0 7px #a78bfa35)}
+.skill-node text{fill:#f1edfa;font-size:10px;font-weight:750;text-anchor:middle;pointer-events:none}
+.skill-node .emoji{font-size:17px}.skill-node .tiny{font-size:8px;fill:#c4bad8}
+.skill-node.locked circle{fill:#172033;stroke:#657086;opacity:.8}
+.skill-node.locked text{fill:#8994a8}
+.skill-node.done circle{fill:#174535;stroke:var(--green)}
+.skill-node.selected circle{stroke:var(--yellow);stroke-width:4;filter:drop-shadow(0 0 10px #f4c76b99)}
+.skill-avatar .body{fill:#34405a;stroke:#c1b1dc;stroke-width:1.7}
+.skill-avatar .glow{fill:#a78bfa;opacity:.16}
+.skill-avatar text{fill:#d5c8eb;text-anchor:middle;font-size:9px;letter-spacing:1px}
+.skill-legend{display:flex;gap:12px;flex-wrap:wrap;margin:10px 2px;color:#aebbd0;font-size:10px}
+.skill-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:#a58bce}
+.skill-dot.done{background:var(--green)}.skill-dot.lock{background:#657086}.skill-dot.sel{background:var(--yellow)}
+.skill-detail{margin-top:13px}
+.skill-tag{display:inline-block;border:1px solid #8067a9;background:#a78bfa17;color:#decfff;border-radius:30px;padding:4px 8px;font-size:9px;font-weight:900;letter-spacing:1px}
+.skill-task{margin-top:10px;padding:13px;border-radius:11px;background:#152136;border:1px solid #3c4c65;line-height:1.6}
+.skill-task strong{color:#e6d9ff}
+.skill-actions{display:flex;gap:8px;margin-top:10px}
+.skill-action{border:1px solid #9376c5;background:linear-gradient(110deg,#7654ac,#503577);color:white;border-radius:10px;padding:11px 14px;font-weight:850;flex:1}
+.skill-action.alt{background:#172338;border-color:#53617a}
+.skill-small{font-size:10px;color:var(--muted);margin-top:9px}
+@media(max-width:760px){
+ #skillPage{padding-bottom:4px}
+ .skill-mapbox{min-height:510px}
+ .skill-map{height:510px}
+ .skill-toolbar{gap:6px}
+ .skill-tool{padding:8px 9px}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="sidebar">
+  <div class="brand"><div class="brand-mark">✦</div><span>LIFEOS</span></div>
+  <section class="mini-profile">
+   <div class="level-row"><strong>LEVEL 1</strong><span>◉ 150</span></div>
+   <div class="statline"><span>XP</span><span>75/100</span></div><div class="bar"><span style="width:75%"></span></div>
+   <div class="statline"><span>ENERGY</span><span>85/100</span></div><div class="bar red"><span style="width:85%"></span></div>
+   <div class="statline"><span>FOCUS</span><span>60/100</span></div><div class="bar blue"><span style="width:60%"></span></div>
+  </section>
+  <nav class="nav" aria-label="Ana menü">
+   <button class="active" data-page="Dashboard"><span class="ico">⌂</span> DASHBOARD</button>
+   <button data-page="Tasks"><span class="ico">☑</span> TASKS</button>
+   <button data-page="Projects"><span class="ico">▱</span> PROJECTS</button>
+   <button data-page="Skills"><span class="ico">✧</span> SKILLS</button>
+   <button data-page="Community"><span class="ico">♧</span> COMMUNITY</button>
+   <button data-page="Profile"><span class="ico">♙</span> PROFILE</button>
+   <button data-page="Statistics"><span class="ico">▥</span> STATISTICS</button>
+   <button data-page="Settings"><span class="ico">⚙</span> SETTINGS</button>
+  </nav>
+  <div class="side-bottom">
+   <button class="primary" id="newQuest">＋ NEW QUEST</button>
+   <div class="side-shortcuts"><button title="Achievements">♜</button><button title="Favorites">♡</button></div>
+  </div>
+ </aside>
+ <main class="main">
+  <header class="topbar">
+   <label class="search">⌕ <input id="search" placeholder="Search quests, projects..."></label>
+   <div class="top-actions"><button class="icon-btn" title="Notifications">♧</button><button class="icon-btn" title="Profile">♙</button></div>
+  </header>
+  <div class="content">
+   <section class="welcome"><div class="eyebrow">WELCOME BACK, ADVENTURER!</div><p>Ready to make progress? You have 3 active quests waiting.</p></section>
+   <div class="dashboard">
+    <div class="leftcol">
+     <section class="panel stats-panel">
+      <div class="panel-head"><div class="panel-title">YOUR OVERVIEW</div><span class="small-muted">▣ THIS WEEK</span></div>
+      <div class="stats">
+       <article class="stat"><div class="stat-icon">☑</div><div class="stat-label">TASKS COMPLETED</div><div class="stat-value">24</div><div class="stat-foot">+3 today</div></article>
+       <article class="stat"><div class="stat-icon">◎</div><div class="stat-label">ACTIVE PROJECTS</div><div class="stat-value">5</div><div class="stat-foot">2 due soon</div></article>
+       <article class="stat"><div class="stat-icon">♜</div><div class="stat-label">ACHIEVEMENTS</div><div class="stat-value">12</div><div class="stat-foot">+1 this week</div></article>
+       <article class="stat"><div class="stat-icon">◉</div><div class="stat-label">XP EARNED</div><div class="stat-value">1,250</div><div class="stat-foot">+50 today</div></article>
+      </div>
+     </section>
+     <section class="panel quests-panel">
+      <div class="panel-head"><div class="panel-title">ACTIVE QUESTS</div><button class="view-btn" data-page="Tasks">VIEW ALL</button></div>
+      <div class="quest-list" id="questList">
+       <article class="quest" data-search="complete project proposal research competitors executive summary budget breakdown">
+        <div class="quest-top"><div><div class="quest-name">Complete Project Proposal <span class="pill high">HIGH</span></div><div class="quest-desc">Finish the project proposal document</div></div><span>›</span></div>
+        <div class="quest-reward"><span>✧ 50 XP</span><span>◉ 25 COINS</span><span>◷ 2 hours</span></div>
+        <div class="progress-label"><span>PROGRESS</span><span>75%</span></div><div class="progress"><span style="width:75%"></span></div>
+        <div class="steps"><span class="done">● Research competitors</span><span class="done">● Write executive summary</span><span class="done">● Create budget breakdown</span><span>○ Review and submit</span></div>
+       </article>
+       <article class="quest" data-search="daily exercise routine workout movement">
+        <div class="quest-top"><div><div class="quest-name">Daily Movement Routine <span class="pill medium">MEDIUM</span></div><div class="quest-desc">Complete your planned movement session</div></div><span>›</span></div>
+        <div class="quest-reward"><span>✧ 20 XP</span><span>◉ 10 COINS</span><span>◷ Today</span></div>
+        <div class="progress-label"><span>PROGRESS</span><span>0%</span></div><div class="progress"><span style="width:0%"></span></div>
+        <div class="steps"><span>○ Warm up</span><span>○ Complete planned session</span><span>○ Cool down</span></div>
+       </article>
+       <article class="quest" data-search="read learn study focus">
+        <div class="quest-top"><div><div class="quest-name">Focused Learning <span class="pill low">LOW</span></div><div class="quest-desc">Spend one focused session learning something new</div></div><span>›</span></div>
+        <div class="quest-reward"><span>✧ 15 XP</span><span>◉ 5 COINS</span><span>◷ Today</span></div>
+        <div class="progress-label"><span>PROGRESS</span><span>0%</span></div><div class="progress"><span style="width:0%"></span></div>
+        <div class="steps"><span>○ Choose a topic</span><span>○ Complete a focused session</span><span>○ Write one takeaway</span></div>
+       </article>
+      </div>
+     </section>
+    </div>
+    <div class="rightcol">
+     <section class="panel character-panel">
+      <div class="panel-head"><div class="panel-title">YOUR PROFILE</div><button class="view-btn" data-page="Settings">CUSTOMIZE</button></div>
+      <div class="character">
+       <div class="avatar">♙</div><div class="char-name">LIFEOS EXPLORER</div><div class="char-sub">LEVEL 5 · CURIOUS BUILDER</div>
+       <div class="attributes">
+        <div class="attribute"><span>✦ Knowledge</span><b>25</b></div><div class="attribute"><span>⬡ Discipline</span><b>18</b></div>
+        <div class="attribute"><span>⚡ Creativity</span><b>22</b></div><div class="attribute"><span>☆ Consistency</span><b>30</b></div>
+       </div>
+       <div class="level-progress"><div class="statline"><span>NEXT LEVEL</span><span>750/1000 XP</span></div><div class="bar"><span style="width:75%"></span></div><div class="small-muted" style="text-align:center">250 XP TO LEVEL 6</div></div>
+      </div>
+      <div class="equipped"><div class="panel-title">QUICK ACCESS</div><div class="slots"><div class="slot">✎</div><div class="slot">◇</div><div class="slot">⌁</div></div></div>
+     </section>
+     <section class="panel achievements-panel">
+      <div class="panel-head"><div class="panel-title">RECENT ACHIEVEMENTS</div><span style="color:#eac65c">♜ 12</span></div>
+      <div class="achievement"><div class="ach-icon">♜</div><div class="ach-text"><div class="ach-title">TASK MASTER</div><div class="ach-desc">Complete 10 tasks in a day</div><div class="ach-meta">LEGENDARY · 2 hours ago</div></div><b style="color:#eac65c;font-size:11px">+100</b></div>
+      <div class="achievement purple"><div class="ach-icon">✦</div><div class="ach-text"><div class="ach-title">EARLY START</div><div class="ach-desc">Finish your first quest</div><div class="ach-meta">RARE · Yesterday</div></div><b style="color:#c49aff;font-size:11px">+50</b></div>
+     </section>
+    </div>
+   </div>
+  </div>
+  <section class="content" id="skillPage">
+   <section class="welcome">
+    <div class="eyebrow">YOUR SKILL TREE</div>
+    <p>Explore your branches, complete practical challenges and earn XP. Your progress is saved on this device.</p>
+   </section>
+   <div class="skill-toolbar">
+    <button class="skill-tool primary" id="treeHome">⌂ Main map</button>
+    <button class="skill-tool" id="treeBackup">Backup progress</button>
+    <button class="skill-tool" id="treeRestore">Restore backup</button>
+    <button class="skill-tool" id="treeInstall" hidden>＋ Install app</button>
+    <input id="treeFile" type="file" accept="application/json" hidden>
+   </div>
+   <p class="skill-install-help" id="treeInstallHelp">To install: browser menu ⋮ → “Install app” or “Add to Home screen”.</p>
+   <div class="skill-mapbox">
+    <div class="skill-maptitle" id="skillMapTitle">WORLD TREE / MAIN PATH</div>
+    <div class="skill-hint">Tap a node<br>Explore the tree</div>
+    <svg class="skill-map" id="skillMap" viewBox="0 0 360 570" role="img" aria-label="Branching skill tree"></svg>
+   </div>
+   <div class="skill-legend"><span><i class="skill-dot"></i> Available</span><span><i class="skill-dot done"></i> Completed</span><span><i class="skill-dot lock"></i> Locked</span><span><i class="skill-dot sel"></i> Selected</span></div>
+   <section class="panel skill-detail" id="skillDetail"><span class="skill-tag">WELCOME</span><h2>Select a node</h2><p class="small-muted">Tap a main branch around the character to explore the skill tree.</p></section>
+   <p class="skill-small">XP comes only from completed tasks. No XP boosts. Back up your progress before clearing browser data.</p>
+  </section>
+ </main>
+</div>
+<nav class="mobile-nav" aria-label="Mobil menü">
+ <button class="active" data-page="Dashboard"><span>⌂</span>Home</button>
+ <button data-page="Tasks"><span>☑</span>Tasks</button>
+ <button data-page="Projects"><span>▱</span>Projects</button>
+ <button data-page="Skills"><span>✧</span>Skills</button>
+ <button data-page="Community"><span>♧</span>Community</button>
+</nav>
+<div class="toast" id="toast"></div>
 <script>
+const toast=document.getElementById('toast');
+function notify(message){toast.textContent=message;toast.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>toast.style.display='none',2200)}
+let activePage='Dashboard';
+function showPage(page){
+ activePage=page;
+ document.getElementById('skillPage').style.display=page==='Skills'?'block':'none';
+ document.querySelector('.content:not(#skillPage)').style.display=page==='Skills'?'none':'block';
+ document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ if(page!=='Dashboard'&&page!=='Skills') notify(page+' page will be added in a later version.');
+ if(page==='Skills') treeRender();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-page]').forEach(button=>button.addEventListener('click',()=>showPage(button.dataset.page)));
+document.getElementById('newQuest').addEventListener('click',()=>notify('Quest creation will be added in a later version.'));
+document.getElementById('search').addEventListener('input',e=>{
+ const q=e.target.value.toLocaleLowerCase('tr');
+ document.querySelectorAll('.quest').forEach(card=>card.style.display=card.dataset.search.includes(q)?'block':'none');
+});
+
+/* Original Dark Realm skill-tree content and progression system, integrated into LifeOS. */
 const KEY="darkRealm.visualTree.v4";
 const data=[
 {id:"body",label:"KAS",emoji:"💪",kind:"branch",desc:"Fiziksel güç ağacı",children:[
@@ -76,55 +331,102 @@ const data=[
 {id:"speedboss",label:"HIZ BOSS",desc:"Tutarlılık",children:[{id:"ty2",label:"10 test",task:"60 saniyelik 10 test yap. Son 5 testin ortalaması ilk 5 testten düşük olmasın; doğruluk %96+ olsun.",goal:"10 test + koşullar",xp:70,boss:true}]}
 ]}
 ];
-let state={xp:0,done:[],path:[],selected:null};try{state={...state,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){}
-let currentNodes=data,selectedNode=null,installPrompt=null;
-function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+let state={xp:0,done:[],path:[],selected:null};
+try{state={...state,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){}
+if(!Array.isArray(state.done))state.done=[];
+if(!Array.isArray(state.path))state.path=[];
+if(typeof state.xp!=='number')state.xp=0;
+let installPrompt=null;
+function save(){localStorage.setItem(KEY,JSON.stringify(state));syncLifeStats()}
 function allNodes(nodes=data){let a=[];for(const n of nodes){a.push(n);if(n.children)a=a.concat(allNodes(n.children))}return a}
 function findNode(id,nodes=data){for(const n of nodes){if(n.id===id)return n;if(n.children){let x=findNode(id,n.children);if(x)return x}}}
 function isDone(n){return state.done.includes(n.id)}
-function canOpenAtLevel(n){let root=state.path.length?findNode(state.path[state.path.length-1]):null;let siblings=root?(root.children||[]):data;let idx=siblings.findIndex(x=>x.id===n.id);if(idx<=0||!n.task)return true;let prev=siblings[idx-1];return !prev.task||isDone(prev)}
-function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",1800)}
-function enter(n){state.path.push(n.id);state.selected=n.id;save();render()}
-function back(){if(state.path.length)state.path.pop();state.selected=state.path.length?state.path[state.path.length-1]:null;save();render()}
-function makeLayout(){
- let svg=document.getElementById("map"),W=360,H=570,html="";
+function canOpenAtLevel(n){
+ let parent=state.path.length?findNode(state.path[state.path.length-1]):null;
+ let siblings=parent?(parent.children||[]):data;
+ let idx=siblings.findIndex(x=>x.id===n.id);
+ if(idx<=0||!n.task)return true;
+ let prev=siblings[idx-1];return !prev.task||isDone(prev);
+}
+function treeToast(s){notify(s)}
+function enter(n){state.path.push(n.id);state.selected=n.id;save();treeRender()}
+function treeBack(){if(state.path.length)state.path.pop();state.selected=state.path.length?state.path[state.path.length-1]:null;save();treeRender()}
+function makeTreeLayout(){
+ let svg=document.getElementById("skillMap"),html="";
  let root=state.path.length?findNode(state.path[state.path.length-1]):null;
  let nodes=root?(root.children||[]):data;
- document.getElementById("maptitle").textContent=root?root.label+" / SKILL BRANCH":"WORLD TREE / MAIN PATH";
- // central avatar
- html+=`<defs><radialGradient id="aura"><stop stop-color="#a78bfa" stop-opacity=".22"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient></defs><circle cx="180" cy="285" r="96" fill="url(#aura)"/>`;
+ document.getElementById("skillMapTitle").textContent=root?root.label+" / SKILL BRANCH":"WORLD TREE / MAIN PATH";
+ html+=`<defs><radialGradient id="skillAura"><stop stop-color="#a78bfa" stop-opacity=".25"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient></defs><circle cx="180" cy="285" r="96" fill="url(#skillAura)"/>`;
  const positions=nodes.length<=3?[[180,115],[75,390],[285,390]]:nodes.length<=5?[[180,92],[65,235],[295,235],[105,440],[255,440]]:nodes.map((_,i)=>[180+135*Math.cos(-Math.PI/2+2*Math.PI*i/nodes.length),285+205*Math.sin(-Math.PI/2+2*Math.PI*i/nodes.length)]);
- const cx=180,cy=285;
- // draw spokes behind nodes, branches connect from central character
- html+='<g class="links">';
- nodes.forEach((n,i)=>{let p=positions[i]||[180,80+i*65];html+=`<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" class="${isDone(n)?"done":""}"/>`});
+ html+='<g class="skill-links">';
+ nodes.forEach((n,i)=>{let p=positions[i]||[180,80+i*65];html+=`<line x1="180" y1="285" x2="${p[0]}" y2="${p[1]}" class="${isDone(n)?"done":""}"/>`});
  html+='</g>';
- html+=`<g class="avatar"><circle class="glow" cx="180" cy="285" r="57"/><circle class="body" cx="180" cy="244" r="17"/><path class="body" d="M158 266 Q180 251 202 266 L211 326 Q195 337 180 333 Q165 337 149 326Z"/><path class="body" d="M157 270 L134 314 L143 320 L166 290 M203 270 L226 314 L217 320 L194 290 M160 329 L151 367 L164 369 L180 337 L196 369 L209 367 L200 329"/><text x="180" y="390">YOU</text></g>`;
- nodes.forEach((n,i)=>{let [x,y]=positions[i]||[180,80+i*65],done=isDone(n),locked=!canOpenAtLevel(n),sel=state.selected===n.id,r= n.children?30:25;
- html+=`<g class="node ${done?"done":""} ${locked?"locked":""} ${sel?"selected":""}" data-id="${n.id}" tabindex="0"><circle cx="${x}" cy="${y}" r="${r}"/><text class="emoji" x="${x}" y="${y-4}">${n.emoji||"◆"}</text><text x="${x}" y="${y+10}">${n.label.length>12?n.label.slice(0,12):n.label}</text>${n.children?`<text class="tiny" x="${x}" y="${y+42}">＋ ${n.children.length} NODES</text>`:done?`<text class="tiny" x="${x}" y="${y+39}">CLEARED</text>`:""}</g>`});
+ html+=`<g class="skill-avatar"><circle class="glow" cx="180" cy="285" r="57"/><circle class="body" cx="180" cy="244" r="17"/><path class="body" d="M158 266 Q180 251 202 266 L211 326 Q195 337 180 333 Q165 337 149 326Z"/><path class="body" d="M157 270 L134 314 L143 320 L166 290 M203 270 L226 314 L217 320 L194 290 M160 329 L151 367 L164 369 L180 337 L196 369 L209 367 L200 329"/><text x="180" y="390">YOU</text></g>`;
+ nodes.forEach((n,i)=>{
+  let [x,y]=positions[i]||[180,80+i*65],done=isDone(n),locked=!canOpenAtLevel(n),sel=state.selected===n.id,r=n.children?30:25;
+  html+=`<g class="skill-node ${done?"done":""} ${locked?"locked":""} ${sel?"selected":""}" data-id="${n.id}" tabindex="0"><circle cx="${x}" cy="${y}" r="${r}"/><text class="emoji" x="${x}" y="${y-4}">${n.emoji||"◆"}</text><text x="${x}" y="${y+10}">${n.label.length>12?n.label.slice(0,12):n.label}</text>${n.children?`<text class="tiny" x="${x}" y="${y+42}">＋ ${n.children.length} NODES</text>`:done?`<text class="tiny" x="${x}" y="${y+39}">CLEARED</text>`:""}</g>`;
+ });
  svg.innerHTML=html;
- svg.querySelectorAll("[data-id]").forEach(el=>{let n=findNode(el.dataset.id);el.addEventListener("click",()=>select(n));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(n)}})});
+ svg.querySelectorAll("[data-id]").forEach(el=>{
+  let n=findNode(el.dataset.id);
+  el.addEventListener("click",()=>selectTreeNode(n));
+  el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectTreeNode(n)}});
+ });
 }
-function select(n){
- selectedNode=n;state.selected=n.id;save();makeLayout();
- let has=!!n.children,done=isDone(n);
- let crumb=state.path.map(id=>findNode(id)?.label).filter(Boolean).join(" / ");
- let detail=document.getElementById("detail");
- detail.innerHTML=`<span class="tag">${n.boss?"☠ BOSS NODE":has?"BRANCH NODE":"CHALLENGE NODE"}</span><h2>${n.emoji||"◆"} ${n.label}</h2><p class="muted">${n.desc||"Bu düğümün görevini tamamlayarak ilerle."}</p>${has?`<div class="task"><strong>Bu dalda ${n.children.length} alt düğüm var.</strong><p class="muted">Dalı açarak alt becerileri ve görevleri haritada gör.</p></div><div class="actions"><button class="btn" id="expand">DALI AÇ →</button></div>`:`<div class="task"><strong>UYGULAMALI GÖREV</strong><p>${n.task||"Görev açıklaması hazırlanıyor."}</p><strong>BAŞARI KOŞULU</strong><p>${n.goal||"Görevi belirtilen şekilde tamamla."}</p><strong>ÖDÜL</strong><p>+${n.xp||0} XP ${n.boss?" · BOSS ÖDÜLÜ":""}</p></div>${done?'<p class="muted">Bu görev tamamlandı. İlerlemen kaydedildi.</p>':`<div class="actions"><button class="btn" id="claim">GÖREVİ TAMAMLADIM · +${n.xp||0} XP</button></div>`}`}<div class="actions"><button class="btn alt" id="back">${state.path.length?"← Üst dala dön":"Harita görünümünde kal"}</button></div><p class="small">Görevi gerçekten yaptıktan sonra tamamlandı olarak işaretle. Boss yenilgisi ilerlemeni silmez; tekrar deneyebilirsin.</p>`;
- if(!has&&!canOpenAtLevel(n)){detail.innerHTML=`<span class="tag">LOCKED NODE</span><h2>🔒 ${n.label}</h2><p class="muted">Bu düğüm henüz açılmadı. Önce aynı daldaki bir önceki görevi tamamlamalısın.</p><div class="task"><strong>Gereken adım</strong><p>Önceki düğümü tamamla; sonra bu düğüm açılacak.</p></div><button class="btn alt" id="back">← Geri</button>`;document.getElementById("back").onclick=()=>{if(state.path.length)back();else render()};return;}
- if(has)document.getElementById("expand").onclick=()=>enter(n);
- if(!has&&!done)document.getElementById("claim").onclick=()=>{state.done.push(n.id);state.xp+=(n.xp||0);save();toast(n.boss?"BOSS DEFEATED!":"Düğüm tamamlandı! +"+n.xp+" XP");render();select(n)};
- document.getElementById("back").onclick=()=>{if(state.path.length)back();else{selectedNode=null;state.selected=null;save();document.getElementById("detail").innerHTML='<span class="tag">WORLD TREE</span><h2>Harita</h2><p class="muted">Bir düğüm seçerek dalı keşfet.</p>'}};
- updateStats();
+function selectTreeNode(n){
+ state.selected=n.id;save();makeTreeLayout();
+ let has=!!n.children,done=isDone(n),detail=document.getElementById("skillDetail");
+ detail.innerHTML=`<span class="skill-tag">${n.boss?"☠ BOSS NODE":has?"BRANCH NODE":"CHALLENGE NODE"}</span><h2>${n.emoji||"◆"} ${n.label}</h2><p class="small-muted">${n.desc||"Complete this challenge to progress."}</p>${has?`<div class="skill-task"><strong>This branch has ${n.children.length} sub-nodes.</strong><p>Open it to explore the next skill layer and its challenges.</p></div><div class="skill-actions"><button class="skill-action" id="treeExpand">OPEN BRANCH →</button></div>`:`<div class="skill-task"><strong>PRACTICAL TASK</strong><p>${n.task||"Task details coming soon."}</p><strong>SUCCESS CRITERIA</strong><p>${n.goal||"Complete the task as described."}</p><strong>REWARD</strong><p>+${n.xp||0} XP ${n.boss?" · BOSS REWARD":""}</p></div>${done?'<p class="small-muted">Completed. Your progress is saved on this device.</p>':`<div class="skill-actions"><button class="skill-action" id="treeClaim">MARK COMPLETE · +${n.xp||0} XP</button></div>`}`}<div class="skill-actions"><button class="skill-action alt" id="treeBack">${state.path.length?"← BACK TO PARENT":"Back to map"}</button></div><p class="skill-small">Only mark a task complete after doing it. Boss attempts do not erase progress.</p>`;
+ if(!has&&!canOpenAtLevel(n)){
+  detail.innerHTML=`<span class="skill-tag">LOCKED NODE</span><h2>🔒 ${n.label}</h2><p class="small-muted">Complete the previous task in this branch first.</p><div class="skill-task"><strong>Required step</strong><p>Finish the previous node to unlock this challenge.</p></div><button class="skill-action alt" id="treeBack">← BACK</button>`;
+  document.getElementById("treeBack").onclick=()=>{if(state.path.length)treeBack();else treeRender()};return;
+ }
+ if(has)document.getElementById("treeExpand").onclick=()=>enter(n);
+ if(!has&&!done)document.getElementById("treeClaim").onclick=()=>{
+  state.done.push(n.id);state.xp+=(n.xp||0);save();treeToast(n.boss?"BOSS DEFEATED!":"Task completed! +"+n.xp+" XP");treeRender();selectTreeNode(n);
+ };
+ document.getElementById("treeBack").onclick=()=>{if(state.path.length)treeBack();else{state.selected=null;save();document.getElementById("skillDetail").innerHTML='<span class="skill-tag">WORLD TREE</span><h2>Skill map</h2><p class="small-muted">Select a node to explore its branch.</p>'}};
+ syncLifeStats();
 }
-function render(){updateStats();makeLayout();if(state.selected){let n=findNode(state.selected);if(n)select(n)}else document.getElementById("detail").innerHTML='<span class="tag">WORLD TREE</span><h2>Bir düğüm seç</h2><p class="muted">Ortadaki karakter senin. Etrafındaki ana dallara dokunarak beceri ağacını aç. Alt dallar yeni düğümler ve görevler açar.</p>'}
-function updateStats(){document.getElementById("xp").textContent=state.xp;document.getElementById("level").textContent=1+Math.floor(state.xp/250);document.getElementById("done").textContent=state.done.length}
-document.getElementById("home").onclick=()=>{state.path=[];state.selected=null;selectedNode=null;save();render()};
-document.getElementById("backup").onclick=()=>{let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.href=u;a.download="dark-realm-save.json";a.click();URL.revokeObjectURL(u)};
-document.getElementById("restore").onclick=()=>document.getElementById("file").click();
-document.getElementById("file").onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.done)||typeof d.xp!=="number")throw 0;state={...state,...d};save();render();toast("Yedek yüklendi")}catch(e){toast("Yedek dosyası okunamadı")}};
-document.getElementById("install").onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;document.getElementById("install").hidden=true}else toast("Tarayıcı menüsünden Ana ekrana ekle seç.")};
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;document.getElementById("install").hidden=false});
+function treeRender(){
+ syncLifeStats();makeTreeLayout();
+ if(state.selected){let n=findNode(state.selected);if(n)selectTreeNode(n)}
+ else document.getElementById("skillDetail").innerHTML='<span class="skill-tag">WORLD TREE</span><h2>Select a node</h2><p class="small-muted">The character in the center represents you. Tap a main branch to explore its sub-skills and challenges.</p>';
+}
+function syncLifeStats(){
+ const xp=state.xp,level=1+Math.floor(xp/250),done=state.done.length;
+ const xpEl=document.getElementById('xp'); if(xpEl)xpEl.textContent=xp;
+ const levelEl=document.getElementById('level');if(levelEl)levelEl.textContent=level;
+ const doneEl=document.getElementById('done');if(doneEl)doneEl.textContent=done;
+ const miniLevel=document.querySelector('.mini-profile .level-row strong');if(miniLevel)miniLevel.textContent='LEVEL '+level;
+ const miniXp=document.querySelector('.mini-profile .statline span:last-child');if(miniXp)miniXp.textContent=(xp%250)+'/250';
+ const miniBar=document.querySelector('.mini-profile .bar');if(miniBar)miniBar.firstElementChild.style.width=((xp%250)/250*100)+'%';
+ const taskStat=document.querySelector('.stats .stat:first-child .stat-value');if(taskStat)taskStat.textContent=done;
+ const earnedStat=document.querySelector('.stats .stat:nth-child(4) .stat-value');if(earnedStat)earnedStat.textContent=xp.toLocaleString('en-US');
+ const profileSub=document.querySelector('.char-sub');if(profileSub)profileSub.textContent='LEVEL '+level+' · LIFEOS EXPLORER';
+ const next=document.querySelector('.level-progress .statline span:last-child');if(next)next.textContent=(xp%250)+'/250 XP';
+ const nextBar=document.querySelector('.level-progress .bar span');if(nextBar)nextBar.style.width=((xp%250)/250*100)+'%';
+ const nextLabel=document.querySelector('.level-progress .small-muted');if(nextLabel)nextLabel.textContent=(250-(xp%250))+' XP TO LEVEL '+(level+1);
+}
+document.getElementById("treeHome").onclick=()=>{state.path=[];state.selected=null;save();treeRender()};
+document.getElementById("treeBackup").onclick=()=>{
+ let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));
+ a.href=u;a.download="lifeos-progress-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
+};
+document.getElementById("treeRestore").onclick=()=>document.getElementById("treeFile").click();
+document.getElementById("treeFile").onchange=async e=>{
+ try{if(!e.target.files[0])return;let d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.done)||typeof d.xp!=="number")throw Error();
+ state={...state,...d,path:Array.isArray(d.path)?d.path:[],done:d.done};save();treeRender();notify("Progress backup restored");
+ }catch(err){notify("Could not read backup file")}
+ e.target.value="";
+};
+document.getElementById("treeInstall").onclick=async()=>{
+ if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;document.getElementById("treeInstall").hidden=true}
+ else notify("Use your browser menu → Add to Home screen");
+};
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;document.getElementById("treeInstall").hidden=false});
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-render();
-</script></body></html>
+syncLifeStats();
+</script>
+</body>
+</html>
