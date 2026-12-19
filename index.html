@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<meta name="description" content="Kişisel RPG beceri ağacı ve gelişim takip uygulaması.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<title>Player Skill Tree</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#131c30;--panel2:#1b2740;--line:#293650;--text:#edf3ff;--muted:#9aabc5;--accent:#8b7cff;--green:#35c58a;--gold:#ffc96b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#182440 0%,var(--bg) 58%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;color:inherit}.wrap{max-width:850px;margin:auto;padding:18px 14px 40px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:15px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:800}.brand{font-size:25px;font-weight:950;letter-spacing:-1px;margin-top:3px}.brand span{color:var(--accent)}.rank{text-align:right}.rank strong{display:block;font-size:21px}.card{background:linear-gradient(145deg,rgba(25,37,61,.96),rgba(16,25,43,.96));border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0;box-shadow:0 12px 35px #0002}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}.stat{background:#ffffff08;border:1px solid #ffffff0d;border-radius:12px;padding:10px}.stat b{display:block;font-size:21px}.stat small{color:var(--muted);font-size:10px;letter-spacing:.7px}.bar{height:8px;background:#ffffff12;border-radius:20px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#45d5b0);border-radius:20px;transition:width .2s}.section-title{font-weight:850;font-size:14px;margin:19px 2px 10px;display:flex;justify-content:space-between;align-items:center}.muted{color:var(--muted)}.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:thin}.tab{border:1px solid var(--line);background:#111a2b;border-radius:11px;padding:9px 12px;white-space:nowrap;font-size:12px}.tab.active{border-color:var(--accent);background:#8b7cff22}.branch-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.branch-head h2{font-size:20px;margin:3px 0}.node-list{display:flex;flex-direction:column;gap:8px}.node{display:flex;align-items:center;gap:11px;text-align:left;width:100%;border:1px solid var(--line);background:#111a2b;border-radius:13px;padding:11px}.node.selected{border-color:var(--accent);box-shadow:0 0 0 1px #8b7cff33}.node.done{border-color:#258b68;background:#15372f88}.node.locked{opacity:.48}.orb{width:37px;height:37px;display:grid;place-items:center;background:#ffffff0c;border-radius:11px;font-size:18px;flex:none}.node-main{flex:1;min-width:0}.node-main b{display:block;font-size:13px}.node-main small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.pill{font-size:9px;letter-spacing:.5px;border-radius:6px;padding:5px 7px;background:#ffffff10;color:var(--muted);white-space:nowrap}.detail h3{margin:7px 0;font-size:20px}.detail p{color:var(--muted);font-size:13px;line-height:1.5}.objective{background:#ffffff08;border-radius:12px;padding:12px;margin:12px 0}.objective small{color:var(--muted);font-size:10px;letter-spacing:1px}.objective p{margin:6px 0 0;color:var(--text)}.btn{border:0;border-radius:10px;padding:10px 13px;background:var(--accent);font-weight:800;color:white;font-size:12px}.btn.secondary{background:#ffffff10;border:1px solid var(--line);color:var(--text)}.btn.green{background:#177b59}.actions{display:flex;gap:8px;flex-wrap:wrap}.achievements{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.achievement{display:flex;align-items:center;gap:9px;background:#ffffff08;border-radius:11px;padding:10px}.achievement.locked{opacity:.4}.achievement b{font-size:11px;display:block}.achievement small{font-size:10px;color:var(--muted)}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar button{flex:1}.footer{font-size:10px;text-align:center;color:var(--muted);margin-top:18px}.notice{color:var(--gold);font-size:11px;line-height:1.45}.hidden{display:none!important}input[type=text]{width:100%;background:#0d1525;border:1px solid var(--line);border-radius:9px;padding:10px;color:var(--text);margin:6px 0 10px}
+.quest-wallet{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.quest-wallet>div{background:#ffffff08;border:1px solid #ffffff0d;border-radius:11px;padding:10px}.quest-wallet small{display:block;color:var(--muted);font-size:9px;letter-spacing:.6px}.quest-wallet b{display:block;font-size:18px;margin-top:4px}.quest-list{display:flex;flex-direction:column;gap:8px}.quest{display:flex;gap:10px;align-items:center;background:#ffffff08;border:1px solid #ffffff0d;border-radius:12px;padding:11px}.quest-main{flex:1;min-width:0}.quest-main b{font-size:12px;display:block}.quest-main small{font-size:10px;color:var(--muted);display:block;line-height:1.4;margin-top:3px}.quest-xp{color:var(--gold);font-weight:850;font-size:11px;white-space:nowrap}.quest.claimed{opacity:.55;border-color:#258b68}.quest-custom-row{display:flex;gap:8px;align-items:center}.quest-custom-row input{width:88px;margin:0}.quest-custom-row button{flex:1}.costline{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin:9px 0}.btn:disabled{opacity:.4;cursor:not-allowed}
+
+@media(min-width:650px){.wrap{padding:28px 22px}.node-list{display:grid;grid-template-columns:1fr 1fr}.node{min-height:72px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top">
+  <div><div class="eyebrow">PERSONAL DEVELOPMENT SYSTEM</div><div class="brand">PLAYER <span>001</span></div><div class="muted" style="font-size:11px">Build your own character.</div></div>
+  <div class="rank"><div class="eyebrow">CURRENT LEVEL</div><strong id="level">LV. 1</strong><span class="pill" id="rank">ROOKIE</span></div>
+ </header>
+ <section class="card">
+  <div class="eyebrow">PLAYER OVERVIEW</div>
+  <div class="stats">
+   <div class="stat"><b id="xp">0</b><small>AVAILABLE XP</small></div>
+   <div class="stat"><b id="done">0/0</b><small>COMPLETED</small></div>
+   <div class="stat"><b id="percent">0%</b><small>PROGRESS</small></div>
+  </div>
+  <div class="bar"><i id="globalbar"></i></div>
+  <div class="muted" id="nextlevel" style="font-size:11px;margin-top:8px">Next level: 100 XP</div>
+ </section>
+ <div class="section-title"><span>SKILL CATEGORIES</span><span class="pill" id="branchcount">13 BRANCHES</span></div>
+ <nav class="tabs" id="tabs"></nav>
+ <section class="card">
+  <div class="branch-head"><div><div class="eyebrow" id="branchsub">BRANCH 01</div><h2 id="branchtitle">🧩 Rubik's Cube</h2></div><span class="pill" id="branchprogress">0/5</span></div>
+  <div class="bar"><i id="branchbar"></i></div>
+  <p class="muted" style="font-size:11px;margin:10px 0 0">Bir düğüm seç, hedefini incele. Önceki aşama tamamlanmadan sonraki aşama açılmaz.</p>
+ </section>
+ <div class="node-list" id="nodes"></div>
+ <section class="card detail" id="detail" aria-live="polite">
+  <div class="eyebrow">SKILL INSPECTOR</div><h3>Bir yetenek seç</h3><p>Skill tree'deki bir düğmeye dokunarak görevini ve XP ödülünü gör.</p>
+ </section>
+ <div class="section-title"><span>QUEST BOARD</span><span class="pill" id="questcount">0 CLAIMED</span></div>
+ <section class="card" id="questboard">
+  <div class="quest-wallet">
+   <div><small>AVAILABLE XP</small><b id="wallet">0 XP</b></div>
+   <div><small>SPENT XP</small><b id="spent">0 XP</b></div>
+   <div><small>QUESTS</small><b id="questprogress">0/0</b></div>
+  </div>
+  <p class="muted" style="font-size:11px;margin:10px 0">Görevleri tamamla, XP kazan, sonra beceri ağacındaki kilitli düğümleri aç. XP harcanır; beceri tamamlamak ayrıca XP kazandırır.</p>
+  <div id="questlist" class="quest-list"></div>
+  <div class="section-title" style="margin-top:17px">CUSTOM QUEST</div>
+  <input id="questname" type="text" maxlength="60" placeholder="Görev adı">
+  <input id="questdesc" type="text" maxlength="140" placeholder="Tamamlanma ölçütü">
+  <div class="quest-custom-row"><input id="questxp" type="number" min="5" max="100" value="25"><button class="btn" id="addquest">+ Add quest</button></div>
+ </section>
+ <div class="section-title"><span>ACHIEVEMENTS</span><span class="pill">MILESTONES</span></div>
+ <section class="card achievements" id="achievements"></section>
+ <div class="section-title"><span>DATA & SETTINGS</span></div>
+ <section class="card">
+  <div class="toolbar"><button class="btn secondary" id="export">Export backup</button><button class="btn secondary" id="import">Import backup</button><button class="btn secondary" id="install" disabled>Install app</button></div>
+  <input id="file" class="hidden" type="file" accept="application/json">
+  <p class="notice">İlerleme bu cihazın tarayıcısında saklanır. Tarayıcı verilerini temizlersen kaybolabilir; ara sıra yedek al.</p>
+  <div class="section-title" style="margin-top:15px">CUSTOM SKILL</div>
+  <input id="customname" type="text" maxlength="50" placeholder="Yeni beceri adı">
+  <input id="customgoal" type="text" maxlength="120" placeholder="Hedef / tamamlanma ölçütü">
+  <button class="btn" id="addcustom">+ Add to current branch</button>
+ </section>
+ <div class="footer">PLAYER SKILL TREE · v2.0 · Works offline after first visit</div>
+</div>
+<script>
+const defaults=[
+{icon:"🧩",name:"Rubik's Cube",nodes:[["Beginner","3×3 küpü baştan sona çözebilecek yöntemi öğren.","Bir çözümü yardım almadan tamamla.",50],["Sub-60","Çözüm süresini bir dakikanın altına indir.","5 çözümün ortalaması 60 saniyenin altında olsun.",100],["Sub-30","Daha akıcı ve verimli çözüm geliştir.","5 çözüm ortalaması 30 saniyenin altında olsun.",150],["Sub-20","Lookahead ve parmak hareketlerini geliştir.","5 çözüm ortalaması 20 saniyenin altında olsun.",200],["Sub-15","İleri seviye tutarlılık kazan.","5 çözüm ortalaması 15 saniyenin altında olsun.",300]]},
+{icon:"🔪",name:"Butterfly Knife",nodes:[["Fundamentals","Güvenli tutuş, kontrol ve temel ekipman farkındalığı.","Güvenli kullanım kurallarını ve ekipman risklerini öğren.",50],["Basic Flow","Kontrollü, yavaş ve güvenli koordinasyon çalışması.","Gözetim altında, güvenli eğitim ekipmanıyla temel kontrol hedefi.",100],["Consistency","Kontrolü acele etmeden tutarlı sürdür.","Güvenli eğitim ortamında kontrollü koordinasyon değerlendirmesi.",150],["Advanced Control","Hareket kalitesini ve güvenli alışkanlıkları geliştir.","Teknik güvenlik kontrol listesini eksiksiz uygula.",200],["Mastery","Sorumlu ve güvenli ekipman farkındalığı.","Güvenlik ve kontrol ilkelerini tutarlı biçimde uygula.",250]]},
+{icon:"♟️",name:"Chess",nodes:[["Foundations","Taş hareketleri, şah, mat ve rok kurallarını öğren.","Kuralları hatasız açıklayıp 10 oyun tamamla.",50],["Opening Explorer","Açılış prensiplerini öğren.","Ruy Lopez planlarını ve temel fikirlerini açıkla.",100],["1000 Rating","1000 rating hedefine ulaş.","1000 rating'e ulaş ve oyunlarını incele.",150],["1200 Rating","Taktik ve oyun sonu becerilerini geliştir.","1200 rating'e ulaş.",200],["1500 Rating","Konumsal anlayış ve hesaplama geliştir.","1500 rating'e ulaş.",300],["1800 Rating","İleri seviye satranç anlayışı geliştir.","1800 rating'e ulaş.",400]]},
+{icon:"🖊️",name:"Pen Spinning",nodes:[["ThumbAround","İlk temel hareketi öğren.","Kontrollü 10 tekrar yap.",50],["Sonic","Sonic hareketini öğren.","Her iki elde kontrollü tekrar yap.",80],["Charge","Akıcı Charge hareketi geliştir.","20 saniye kesintisiz kontrol.",100],["Combo","Hareketleri birbirine bağla.","3 farklı hareketten oluşan kombinasyon.",150],["Freestyle","Kendi akışını oluştur.","20 saniyelik özgün rutin.",200]]},
+{icon:"🎹",name:"Piano",nodes:[["Foundations","Nota yerlerini ve temel ritmi öğren.","Kısa bir melodiyi akıcı çal.",50],["Two Hands","İki el koordinasyonunu geliştir.","İki elle kısa bir parça tamamla.",100],["Rhythm Control","Metronomla sabit tempo koru.","Farklı nota değerleriyle ritmi kaybetmeden çal.",120],["Sheet Reading","Porte okumayı geliştir.","Kısa bir parçayı notadan öğren.",150],["Intermediate","Orta seviye repertuvar oluştur.","Bir orta seviye parçayı baştan sona tamamla.",250],["La Campanella","Uzun vadeli piyano boss görevi.","Parçanın tamamını kontrollü ve müzikal çal.",500]]},
+{icon:"⌨️",name:"Typing",nodes:[["40 WPM","Doğru klavye tekniği geliştir.","%95 doğrulukla 40 WPM.",50],["60 WPM","Yazma hızını artır.","%95 doğrulukla 60 WPM.",100],["80 WPM","Hız ve doğruluğu birlikte koru.","%95 doğrulukla 80 WPM.",150],["100 WPM","İleri yazma akıcılığı.","%95 doğrulukla 100 WPM.",250]]},
+{icon:"💻",name:"Programming",nodes:[["Python Foundations","Koşullar, döngüler ve fonksiyonlar.","Küçük bir terminal uygulaması yaz.",50],["Python Intermediate","Listeler, sözlükler ve dosyalar.","Veri saklayan bir proje oluştur.",100],["C++ Foundations","Temel C++ ve fonksiyonlar.","Fonksiyon ve vector kullanan program yaz.",100],["Problem Solver","Algoritmik düşünmeyi geliştir.","20 başlangıç problemi bağımsız çöz.",150],["Game Developer","Oynanabilir küçük oyun yap.","Başlangıç, oyun döngüsü ve bitiş koşulu ekle.",250],["Independent Developer","Kendi başına proje geliştir.","Küçük bir projeyi planla, kodla ve hata ayıkla.",350]]},
+{icon:"🇯🇵",name:"Japanese",nodes:[["Hiragana","Hiragana karakterlerini tanı.","Kısa metni romaji olmadan oku.",50],["Katakana","Katakana karakterlerini tanı.","Yaygın kelimeleri okuyabil.",60],["Basic Grammar","Temel cümle yapısını öğren.","Temel parçacıklarla 20 cümle kur.",100],["JLPT N5","N5 temel kelime ve dilbilgisi.","N5 deneme testinde hedef başarıya ulaş.",180],["JLPT N4","Orta başlangıç seviyesine ilerle.","N4 deneme testinde hedef başarıya ulaş.",250]]},
+{icon:"🌍",name:"English",nodes:[["B2 Maintenance","B2 seviyesini aktif tut.","Bir konuyu rahatça tartış ve özetle.",60],["C1 Reading","İleri metinleri anla.","Zor bir makaleyi sözlük desteği olmadan özetle.",150],["C1 Writing","Yapılandırılmış yazı yaz.","Bir argüman yazısı hazırla.",150],["Fluent Conversation","Akıcı ve doğal konuşma pratiği.","Uzun bir konuşmayı sürdürebil.",200]]},
+{icon:"🎮",name:"Gaming & Esports",nodes:[["Mechanics","Temel mekanikleri istikrarlı kullan.","Antrenman rutinini tamamla.",50],["Game Analysis","Hatalarını tekrar izleyerek bul.","10 oyun incelemesi yap.",100],["Gold","Gold seviyesinde istikrar.","Gold hedefini tamamla.",100],["Platinum","Makro ve karar verme geliştir.","Platinum hedefini tamamla.",200],["Diamond","İleri oyun bilgisi geliştir.","Diamond hedefini tamamla.",300]]},
+{icon:"🧠",name:"Memory & Logic",nodes:[["Recall","Aktif hatırlama pratiği.","Bir hafta aralıklı tekrar yap.",50],["Pattern Recognition","Desenleri daha hızlı fark et.","Mantık bulmacaları çözüm günlüğü tut.",80],["Mental Math","Zihinden işlem becerisi.","Düzenli pratikte doğruluğu artır.",100],["Deep Problem Solving","Zor problemlerde sabır ve yöntem.","Bir problemi çözüm adımlarıyla açıkla.",150]]},
+{icon:"🎨",name:"Creative Skills",nodes:[["Storytelling","Karakter ve olay örgüsü oluştur.","Kısa bir hikâye tamamla.",80],["Worldbuilding","Tutarlı bir kurgu evreni tasarla.","Kurallar, tarih ve mekânları tanımla.",120],["Game Design","Oyun döngüsü ve mekanik tasarla.","Oynanabilir prototip planı çıkar.",150],["Complete a Game","Küçük bir oyunu bitir.","Baştan sona oynanabilir bir oyun yayımla.",350]]},
+{icon:"💪",name:"Arm Strength",nodes:[["Movement Basics","Kol ve ön kol hareketlerinde doğru formu öğren.","Hafif dirençle kontrollü curl, triceps extension ve bilek hareketlerini doğru formda yap.",60],["Biceps Control","Dirsek bükme hareketinde kontrol geliştir.","Ağrısız, kontrollü tekrarlar ve tam hareket aralığı.",80],["Triceps Control","Dirsek açma hareketinde kontrol geliştir.","Hafif dirençle kontrollü triceps çalışması.",80],["Forearm Strength","Ön kol dayanıklılığı ve bilek kontrolü.","Hafif wrist curl ve ters wrist curl hareketlerini kontrollü uygula.",100],["Grip Strength","Kavrama gücünü geliştir.","Güvenli, kısa süreli kavrama çalışmasını doğru formda tamamla.",120],["Balanced Arms","Kol kas gruplarını dengeli çalıştır.","Biceps, triceps, ön kol ve kavrama için dengeli rutin oluştur.",180],["Consistency Boss","Düzenli ve sürdürülebilir antrenman alışkanlığı.","En az 6 hafta boyunca dinlenme günleriyle tutarlı çalış.",250]]},
+{icon:"🧭",name:"Focus & Habits",nodes:[["Start Small","Kısa ve sürdürülebilir çalışma rutini kur.","Bir hafta boyunca küçük hedefleri tamamla.",50],["Weekly Review","İlerlemeni gözden geçir.","Haftalık değerlendirme yap.",80],["Consistency","Düzenli öğrenme alışkanlığı geliştir.","30 günlük sürdürülebilir rutin oluştur.",180]]}
+];
+
+const KEY="playerSkillTree.v2";
+let state={done:[],unlocked:[],purchased:[],questsDone:[],custom:[],customQuests:[],selectedBranch:0,selectedNode:0};
+let installPrompt=null;
+const $=id=>document.getElementById(id);
+function load(){
+ try{
+  let s=JSON.parse(localStorage.getItem(KEY));
+  if(!s)s=JSON.parse(localStorage.getItem("playerSkillTree.v1"));
+  if(s&&Array.isArray(s.done))state={...state,...s};
+ }catch(e){}
+ if(!Array.isArray(state.unlocked))state.unlocked=[];
+ if(!Array.isArray(state.purchased))state.purchased=[];
+ if(!Array.isArray(state.questsDone))state.questsDone=[];
+ if(!Array.isArray(state.customQuests))state.customQuests=[];
+ // Completed skills from older saves are treated as already unlocked.
+ state.done.forEach(k=>{if(!state.unlocked.includes(k))state.unlocked.push(k)});
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function branches(){return defaults.map((b,i)=>({...b,nodes:[...b.nodes,...(state.custom[i]||[])]}))}
+function id(b,n){return b+":"+n}
+function isDone(b,n){return state.done.includes(id(b,n))}
+function isUnlocked(b,n){return n===0||state.unlocked.includes(id(b,n))||isDone(b,n)}
+function unlockCost(b,n){return n===0?0:40+n*30+Math.floor(b*2)}
+function quests(){
+ const taskSets=[
+  [["Timed set","3×3 küpte 10 zamanlı çözüm yap; ortalamayı ve en yavaş çözümü kaydet.",25],["Solve review","Bir çözümünü incele ve süre kaybettiren 3 noktayı yaz.",20]],
+  [["Safety knowledge check","Güvenli kullanım ilkelerini gözden geçir; kesici ekipmanla hareket pratiği yapma.",25],["Safety log","Ekipman riskleri ve güvenli alternatifler hakkında 3 not yaz.",20]],
+  [["Rapid session","3 rapid oyun oyna; her oyunda en az bir kritik hatanı analiz et.",30],["Tactics set","10 taktik sorusu çöz ve yanlışlarını tekrar incele.",20]],
+  [["Control session","Güvenli bir kalemle 15 dakika temel pen-spinning koordinasyonu çalış.",20],["Clean combo","Öğrendiğin hareketlerden 3 aşamalı kontrollü bir akış oluştur.",25]],
+  [["Metronome block","Metronomla 15 dakika çalış; ritmi bozmadan kısa bir bölümü tamamla.",25],["Hands separate","Zorlandığın bir bölümü önce sağ, sonra sol elle yavaş tempoda çalış.",20]],
+  [["Accuracy test","5 dakikalık yazma testi yap ve doğruluk oranını kaydet.",20],["Technique block","10 dakika klavyeye bakmadan, doğruluğu koruyarak yazı çalış.",20]],
+  [["Build something","Python veya C++ ile küçük ama çalışan bir özellik geliştir.",30],["Problem set","3 programlama problemi çöz; çözümlerini kendi cümlelerinle açıkla.",25]],
+  [["Reading sprint","Romaji kullanmadan kısa bir Hiragana/Katakana metni oku.",25],["Vocabulary recall","20 Japonca kelimeyi bakmadan hatırlamayı dene ve yanlışları tekrar et.",20]],
+  [["Reading & summary","İngilizce bir metin oku ve 150 kelimelik özet çıkar.",25],["Speaking block","Bir konu hakkında 10 dakika İngilizce konuşma pratiği yap.",20]],
+  [["Replay analysis","Bir oyun tekrarını izle ve 3 karar hatasıyla 1 iyi kararı not et.",25],["Focused games","Tek bir gelişim hedefi belirleyerek 3 oyun oyna.",25]],
+  [["Logic set","5 mantık sorusu çöz; her birinin çözüm yolunu yaz.",20],["Active recall","Daha önce öğrendiğin bir konuyu kaynağa bakmadan anlat.",20]],
+  [["Story draft","En az 300 kelimelik kısa bir sahne yaz.",25],["Worldbuilding note","Kurduğun evren için bir kural, bir çatışma ve bir sonuç belirle.",20]],
+  [["Light technique session","Dinlenmiş durumdayken kısa ve hafif bir kol antrenmanında formuna odaklan; ağrı olursa bırak.",20],["Recovery plan","Kol çalışmaları için dinlenme günlerini de içeren dengeli bir haftalık plan yaz.",20]],
+  [["Focus block","Tek bir işe 30 dakika odaklan; sonunda ne tamamladığını kaydet.",25],["Weekly review","Haftanın ilerlemesini gözden geçir ve gelecek hafta için 3 gerçekçi hedef yaz.",20]]
+ ];
+ const bs=branches(),out=[];
+ bs.forEach((b,i)=>taskSets[i].forEach((q,j)=>out.push({id:"branch-"+i+"-quest-"+j,branch:i,title:b.name+" · "+q[0],desc:q[1],xp:q[2]})));
+ out.push({id:"global-weekly",branch:-1,title:"Weekly review",desc:"Haftanın ilerlemesini gözden geçir ve gelecek hafta için 3 gerçekçi hedef yaz.",xp:40});
+ out.push({id:"global-focus",branch:-1,title:"Deep focus",desc:"Dikkatini dağıtan şeyleri kapatıp 30 dakikalık tek bir çalışma bloğu tamamla.",xp:30});
+ out.push(...state.customQuests);
+ return out;
+}
+function questClaimed(q){return state.questsDone.includes(q.id)}
+function totals(){
+ const bs=branches(),all=bs.reduce((s,b)=>s+b.nodes.length,0);
+ let skillEarned=0;bs.forEach((b,bi)=>b.nodes.forEach((n,ni)=>{if(isDone(bi,ni))skillEarned+=n[3]}));
+ const qs=quests(),questEarned=qs.reduce((s,q)=>s+(questClaimed(q)?q.xp:0),0);
+ let spent=0;state.purchased.forEach(k=>{let [b,n]=k.split(":").map(Number);if(Number.isFinite(b)&&Number.isFinite(n))spent+=unlockCost(b,n)});
+ const earned=skillEarned+questEarned;
+ return {all,earned,spent,balance:earned-spent,count:state.done.length,questCount:qs.filter(questClaimed).length,questTotal:qs.length};
+}
+function render(){
+ let bs=branches(),b=bs[state.selectedBranch]||bs[0],t=totals(),pct=Math.round(t.count/t.all*100),level=Math.floor(t.earned/100)+1;
+ $("xp").textContent=t.balance;$("done").textContent=t.count+"/"+t.all;$("percent").textContent=pct+"%";$("globalbar").style.width=pct+"%";$("level").textContent="LV. "+level;
+ $("rank").textContent=level<3?"ROOKIE":level<6?"APPRENTICE":level<10?"VETERAN":"ELITE";
+ $("nextlevel").textContent=(level*100-t.earned)+" XP until level "+(level+1)+" · "+t.earned+" XP earned";
+ $("tabs").innerHTML=bs.map((x,i)=>`<button class="tab ${i===state.selectedBranch?'active':''}" data-branch="${i}">${x.icon} ${escapeHtml(x.name)}</button>`).join("");
+ $("tabs").querySelectorAll("button").forEach(x=>x.onclick=()=>{state.selectedBranch=+x.dataset.branch;state.selectedNode=0;save();render()});
+ $("branchsub").textContent="BRANCH "+String(state.selectedBranch+1).padStart(2,"0");$("branchtitle").textContent=b.icon+" "+b.name;
+ let bc=b.nodes.filter((n,i)=>isDone(state.selectedBranch,i)).length;$("branchprogress").textContent=bc+"/"+b.nodes.length;$("branchbar").style.width=(bc/b.nodes.length*100)+"%";
+ $("nodes").innerHTML=b.nodes.map((n,i)=>{
+  let d=isDone(state.selectedBranch,i),u=isUnlocked(state.selectedBranch,i),prereq=i===0||isDone(state.selectedBranch,i-1),cost=unlockCost(state.selectedBranch,i);
+  let status=d?"DONE":u?"UNLOCKED":prereq?(t.balance>=cost?"READY":"NEED XP"):"LOCKED";
+  return `<button class="node ${d?'done':u?'':'locked'} ${state.selectedNode===i?'selected':''}" data-node="${i}"><span class="orb">${d?'✓':u?'◆':prereq?'🔒':'🔒'}</span><span class="node-main"><b>${i+1}. ${escapeHtml(n[0])}</b><small>${escapeHtml(n[1])}</small></span><span class="pill">${status}</span></button>`;
+ }).join("");
+ $("nodes").querySelectorAll("button").forEach(x=>x.onclick=()=>{state.selectedNode=+x.dataset.node;save();renderDetail();$("nodes").querySelectorAll(".node").forEach((n,i)=>n.classList.toggle("selected",i===state.selectedNode))});
+ renderDetail();renderQuests();renderAchievements();$("branchcount").textContent=bs.length+" BRANCHES";
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderDetail(){
+ let b=branches()[state.selectedBranch],n=b.nodes[state.selectedNode];if(!n){$("detail").innerHTML="";return}
+ let bi=state.selectedBranch,ni=state.selectedNode,d=isDone(bi,ni),u=isUnlocked(bi,ni),prereq=ni===0||isDone(bi,ni-1),cost=unlockCost(bi,ni),bal=totals().balance;
+ let action="";
+ if(d)action='<span class="muted" style="font-size:12px">✓ Skill completed · XP reward claimed</span>';
+ else if(!u&&prereq)action=`<button class="btn ${bal>=cost?'green':'secondary'}" id="unlock" ${bal<cost?'disabled':''}>🔓 Unlock skill · ${cost} XP</button>`;
+ else if(!u)action='<span class="muted" style="font-size:12px">Önce önceki skill tamamlanmalı.</span>';
+ else action='<button class="btn green" id="toggle">✓ Complete skill</button>';
+ let remaining=Math.max(0,cost-bal);
+ $("detail").innerHTML=`<div class="eyebrow">SKILL INSPECTOR</div><h3>${escapeHtml(n[0])}</h3><p>${escapeHtml(n[1])}</p><div class="objective"><small>OBJECTIVE</small><p>${escapeHtml(n[2])}</p><div class="costline"><span class="muted">UNLOCK COST</span><b style="color:var(--gold)">${cost===0?"FREE":cost+" XP"}</b></div><div class="costline"><span class="muted">YOUR XP BALANCE</span><b>${bal} XP</b></div>${!u&&prereq?`<div class="costline"><span class="muted">XP LEFT TO UNLOCK</span><b style="color:${remaining===0?'var(--green)':'var(--gold)'}">${remaining} XP</b></div>`:''}<div class="bar"><i style="width:${cost===0||u?100:Math.min(100,bal/cost*100)}%"></i></div><div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12px"><span class="muted">COMPLETION REWARD</span><b style="color:var(--green)">+ ${n[3]} XP</b></div></div><div class="actions">${action}</div>`;
+ let unlock=$("unlock");if(unlock)unlock.onclick=()=>{if(totals().balance<cost)return;let k=id(bi,ni);if(!state.unlocked.includes(k))state.unlocked.push(k);if(!state.purchased.includes(k))state.purchased.push(k);save();render()};
+ let btn=$("toggle");if(btn)btn.onclick=()=>{let k=id(bi,ni);if(!state.done.includes(k))state.done.push(k);save();render()};
+}
+function renderQuests(){
+ let qs=quests(),t=totals(),current=qs.filter(q=>q.branch===state.selectedBranch||q.branch===-1);
+ $("wallet").textContent=t.balance+" XP";$("spent").textContent=t.spent+" XP";$("questprogress").textContent=t.questCount+"/"+t.questTotal;$("questcount").textContent=t.questCount+" CLAIMED";
+ $("questlist").innerHTML=current.map(q=>{let claimed=questClaimed(q);return `<div class="quest ${claimed?'claimed':''}"><div class="quest-main"><b>${escapeHtml(q.title)}</b><small>${escapeHtml(q.desc)}</small></div><div style="text-align:right"><div class="quest-xp">+${q.xp} XP</div><button class="btn ${claimed?'secondary':'green'}" data-quest="${escapeHtml(q.id)}" ${claimed?'disabled':''} style="margin-top:6px;padding:7px 9px;font-size:10px">${claimed?'CLAIMED':'CLAIM'}</button></div></div>`}).join("");
+ $("questlist").querySelectorAll("button[data-quest]").forEach(btn=>btn.onclick=()=>{let q=qs.find(x=>x.id===btn.dataset.quest);if(!q||questClaimed(q))return;state.questsDone.push(q.id);save();render()});
+}
+function renderAchievements(){
+ let t=totals(),list=[["🌱","First Step",t.count>=1],["🎯","Five Skills",t.count>=5],["⚡","500 XP earned",t.earned>=500],["🏆","Ten Skills",t.count>=10],["👑","Halfway",t.count>=Math.ceil(t.all/2)],["🌌","Completionist",t.count>=t.all]];
+ $("achievements").innerHTML=list.map(a=>`<div class="achievement ${a[2]?'':'locked'}"><span style="font-size:20px">${a[0]}</span><span><b>${a[1]}</b><small>${a[2]?'UNLOCKED':'LOCKED'}</small></span></div>`).join("");
+}
+$("export").onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="player-skill-tree-backup.json";a.click();URL.revokeObjectURL(a.href)};
+$("import").onclick=()=>$("file").click();$("file").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let s=JSON.parse(await f.text());if(!Array.isArray(s.done))throw Error();state={...state,...s};if(!Array.isArray(state.unlocked))state.unlocked=[];if(!Array.isArray(state.purchased))state.purchased=[];if(!Array.isArray(state.questsDone))state.questsDone=[];if(!Array.isArray(state.customQuests))state.customQuests=[];save();render();alert("Backup imported.")}catch(err){alert("Backup file is not valid.")}e.target.value=""};
+$("addcustom").onclick=()=>{let name=$("customname").value.trim(),goal=$("customgoal").value.trim();if(!name){alert("Beceri adı yaz.");return}let bi=state.selectedBranch;if(!state.custom[bi])state.custom[bi]=[];state.custom[bi].push([name,"Custom skill",goal||"Kendi hedefini tamamla.",100]);$("customname").value="";$("customgoal").value="";save();render()};
+$("addquest").onclick=()=>{let name=$("questname").value.trim(),desc=$("questdesc").value.trim(),xp=Math.max(5,Math.min(100,Number($("questxp").value)||25));if(!name){alert("Görev adı yaz.");return}state.customQuests.push({id:"custom-"+Date.now(),branch:state.selectedBranch,title:name,desc:desc||"Görevi tamamla.",xp});$("questname").value="";$("questdesc").value="";save();render()};
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("install").disabled=false});$("install").onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("install").disabled=true};
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+load();render();
+</script>
+</body></html>
