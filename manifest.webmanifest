@@ -1,10 +1,1 @@
-{
-  "name":"Dark Realm — Skill Tree",
-  "short_name":"Dark Realm",
-  "start_url":"./",
-  "display":"standalone",
-  "background_color":"#08080d",
-  "theme_color":"#08080d",
-  "description":"Gerçek görevler, dallanan beceri ağacı ve boss savaşları.",
-  "icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
-}
+{"name":"Dark Realm Skill Tree","short_name":"Dark Realm","start_url":"./","display":"standalone","background_color":"#07070c","theme_color":"#07070c","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}

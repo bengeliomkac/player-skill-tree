@@ -1,164 +1,129 @@
 <!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#08080d">
-<meta name="description" content="Dark Realm — görevler, boss savaşları ve gerçek beceri ağacı.">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-<title>DARK REALM — Skill Tree</title>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07070c"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><title>Dark Realm — Skill Tree</title>
 <style>
-:root{color-scheme:dark;--bg:#08080d;--panel:#111119;--panel2:#191923;--line:#30303e;--text:#f1eff8;--muted:#9995aa;--purple:#a78bfa;--red:#fb7185;--gold:#fbbf24;--green:#4ade80}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#28203d 0%,#0b0a12 42%,var(--bg) 78%);color:var(--text);font:14px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input{font:inherit}button{color:inherit;cursor:pointer}.wrap{max-width:920px;margin:auto;padding:16px 13px 55px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:24px;font-weight:1000;letter-spacing:2px}.brand span{color:var(--purple)}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:800}.rank{text-align:right}.rank b{font-size:18px;color:var(--gold)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.stat,.panel{background:linear-gradient(145deg,#15141f,#101018);border:1px solid var(--line);border-radius:15px;padding:12px}.stat small{color:var(--muted);font-size:10px;letter-spacing:1px}.stat strong{display:block;font-size:21px;margin-top:3px}.progress{height:7px;background:#ffffff12;border-radius:9px;overflow:hidden;margin-top:9px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--red));width:0}.section-head{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}.section-head h2{font-size:15px;margin:0}.muted{color:var(--muted)}.branch-tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 9px}.tab{flex:none;border:1px solid var(--line);background:#11111a;border-radius:10px;padding:9px 11px;font-size:12px}.tab.active{border-color:var(--purple);background:#a78bfa1c;color:#d9c9ff}.tree{position:relative;padding:8px 0 12px}.tree:before{content:"";position:absolute;left:50%;top:30px;bottom:30px;width:2px;background:linear-gradient(#a78bfa66,#fb718544);transform:translateX(-50%)}.node-wrap{position:relative;display:flex;justify-content:center;margin:0 0 12px}.node{position:relative;z-index:1;width:min(100%,440px);display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;text-align:left;border:1px solid #383545;background:#14131d;border-radius:14px;padding:11px;box-shadow:0 8px 25px #0005}.node.unlocked{border-color:#6b5a99}.node.done{border-color:#2d9b68;background:linear-gradient(120deg,#123126,#15141d)}.node.locked{opacity:.45;filter:grayscale(.5)}.node .orb{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#ffffff0c;font-size:20px}.node strong{font-size:13px;display:block}.node small{color:var(--muted);font-size:11px}.node .status{font-size:10px;color:var(--gold);font-weight:900;letter-spacing:.7px}.boss .orb{background:#fb71851b}.boss{border-color:#8b3448}.boss .status{color:var(--red)}.panel h3{margin:0 0 7px;font-size:17px}.pill{display:inline-block;border:1px solid #51436f;background:#a78bfa15;color:#d9c9ff;border-radius:30px;padding:4px 8px;font-size:10px;font-weight:800;letter-spacing:.7px}.task{background:#0b0b12;border:1px solid #2b2a36;border-radius:12px;padding:12px;margin:10px 0}.task li{margin:7px 0;line-height:1.45}.btn{border:1px solid #7660aa;background:linear-gradient(110deg,#6948a8,#49316f);border-radius:11px;padding:11px 14px;font-weight:850;width:100%;margin-top:8px}.btn.secondary{background:#191823;border-color:#3a3848}.btn:disabled{opacity:.4;cursor:not-allowed}.row{display:flex;gap:8px}.row>*{flex:1}.notice{font-size:12px;color:var(--muted);line-height:1.5}.tree-foot{font-size:11px;color:var(--muted);text-align:center;margin-top:8px}.note-game{margin-top:12px}.range{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.range button{background:#171620;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:11px}.range button.active{border-color:var(--gold);color:var(--gold)}#staff{display:block;width:100%;max-width:340px;height:190px;margin:10px auto;background:#0b0b12;border:1px solid #2c2a37;border-radius:12px}.answers{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.answers button{padding:11px 3px;border:1px solid #3b3948;border-radius:9px;background:#171620;font-weight:800}.answers button:active{background:#47356a}.feedback{text-align:center;min-height:24px;font-weight:800;margin:8px}.foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.foot button{flex:1;min-width:100px}.smallbtn{background:#15141e;border:1px solid var(--line);border-radius:9px;padding:9px;font-size:11px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#252033;border:1px solid #7963a5;padding:10px 14px;border-radius:12px;box-shadow:0 10px 30px #0009;z-index:5;display:none}.hidden{display:none!important}@media(min-width:700px){.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:15px;align-items:start}.stats{margin-bottom:18px}.tree{padding-top:8px}}
-</style>
-</head>
-<body><main class="wrap">
-<header class="top"><div><div class="eyebrow">PERSONAL PROGRESSION SYSTEM</div><div class="brand">DARK <span>REALM</span></div></div><div class="rank"><div class="eyebrow">PLAYER RANK</div><b id="playerRank">NOOB</b></div></header>
-<section class="stats">
- <div class="stat"><small>TOTAL XP</small><strong id="xp">0</strong></div>
- <div class="stat"><small>COMPLETED</small><strong id="completed">0</strong></div>
- <div class="stat"><small>DEFEATED BOSSES</small><strong id="bosses">0</strong></div>
-</section>
-<div class="progress"><i id="globalProgress"></i></div>
-<div class="section-head"><h2>SKILL TREE <span class="muted">/ Beceri haritası</span></h2><span class="pill" id="branchCount">0 / 0</span></div>
-<div class="branch-tabs" id="tabs"></div>
-<div class="layout">
- <section class="panel"><div class="section-head" style="margin-top:0"><div><div class="eyebrow" id="branchType">BRANCH</div><h2 id="branchName">Rubik Küpü</h2></div><span class="pill" id="branchRank">NOOB</span></div>
- <div class="tree" id="tree"></div><div class="tree-foot">● Tamamlandı　 ◉ Açık　 🔒 Kilitli　 ☠ Boss kapısı</div></section>
- <section class="panel" id="detail"><div class="eyebrow">NODE DETAILS</div><h3>Bir düğüm seç</h3><p class="notice">Haritadaki açık bir düğüme dokun. Görevler ölçülebilir ve uygulamalı olacak.</p></section>
-</div>
-<section class="panel note-game hidden" id="pianoGame"><div class="eyebrow">PIANO LAB / NOTA OKUMA</div><h3>Nota Okuma Arenası</h3><p class="notice">Bir aralık seç. Porte üzerindeki notayı tanı ve doğru ses adını seç. Her turda yeni nota gelir.</p>
-<div class="range" id="ranges">
-<button data-range="C4-C5" class="active">C4–C5</button><button data-range="C5-C6">C5–C6</button><button data-range="C3-C4">C3–C4</button><button data-range="C2-C3">C2–C3</button>
-</div><div class="notice" id="clefLabel">Sol anahtarı · C4–C5</div><svg id="staff" viewBox="0 0 320 190" aria-label="Nota portesi"></svg>
-<div class="answers" id="answers"></div><div class="feedback" id="feedback"></div><div class="row"><button class="btn secondary" id="nextNote">Yeni nota</button><button class="btn secondary" id="resetScore">Skoru sıfırla</button></div><p class="notice" style="text-align:center">Seri: <b id="streak">0</b> · Doğru: <b id="correct">0</b> / <b id="attempts">0</b></p></section>
-<div class="foot"><button class="smallbtn" id="export">Yedeği dışa aktar</button><button class="smallbtn" id="importBtn">Yedek içe aktar</button><button class="smallbtn" id="reset">İlerlemeyi sıfırla</button><input id="file" type="file" accept="application/json" class="hidden"></div>
-<p class="notice" style="text-align:center;margin-top:12px">Verilerin bu cihazda saklanır. İlk açılıştan sonra çevrimdışı çalışabilir.</p>
+:root{color-scheme:dark;--bg:#07070c;--panel:#11111b;--line:#393447;--purple:#b69cff;--pink:#ff658b;--gold:#f4c76b;--green:#66e6ad;--muted:#9994a9;--white:#f4f0ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 35%,#211b32 0%,#0b0a12 42%,#07070c 78%);color:var(--white);font:14px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}.app{max-width:1000px;margin:auto;padding:14px 12px 40px}.head{display:flex;justify-content:space-between;align-items:center;gap:8px}.logo{font-size:22px;font-weight:1000;letter-spacing:2px}.logo em{font-style:normal;color:var(--purple)}.sub{font-size:9px;letter-spacing:2px;color:var(--muted)}.stats{display:flex;gap:7px}.stat{background:#171521;border:1px solid #373244;border-radius:11px;padding:7px 10px;text-align:center;min-width:62px}.stat small{display:block;color:var(--muted);font-size:9px}.stat b{font-size:16px}.toolbar{display:flex;gap:7px;margin:13px 0}.tool{border:1px solid #423a52;background:#171521;color:var(--white);padding:8px 11px;border-radius:10px;font-size:11px}.tool.primary{background:#6a4ba0;border-color:#9d80d2}.mapbox{position:relative;border:1px solid #393346;border-radius:18px;background:radial-gradient(circle at center,#191528 0%,#0e0d16 52%,#0a0910 100%);overflow:hidden;min-height:570px;box-shadow:0 20px 70px #0008}.maptitle{position:absolute;z-index:2;left:13px;top:12px;font-size:10px;letter-spacing:2px;color:#aaa3bd}.hint{position:absolute;z-index:2;right:12px;top:12px;color:#8f899e;font-size:10px;text-align:right}.map{width:100%;height:570px;display:block;touch-action:pan-y}.links line{stroke:#64577d;stroke-width:2;opacity:.72}.links line.locked{stroke:#34313e;stroke-dasharray:4 6;opacity:.55}.links line.done{stroke:var(--green);opacity:.9}.node{cursor:pointer;outline:none}.node circle{fill:#191626;stroke:#8e79b9;stroke-width:2.2;filter:drop-shadow(0 0 7px #a78bfa35)}.node text{fill:#eee8ff;font-size:10px;font-weight:750;text-anchor:middle;pointer-events:none}.node .emoji{font-size:17px}.node .tiny{font-size:8px;fill:#b7afc9}.node.locked circle{fill:#111018;stroke:#4a4554;opacity:.8}.node.locked text{fill:#777183}.node.done circle{fill:#123127;stroke:var(--green)}.node.selected circle{stroke:var(--gold);stroke-width:4;filter:drop-shadow(0 0 10px #f4c76b99)}.avatar .body{fill:#242131;stroke:#a99ac9;stroke-width:1.7}.avatar .glow{fill:#a78bfa;opacity:.12}.avatar text{fill:#c9bddf;text-anchor:middle;font-size:9px;letter-spacing:1px}.panel{margin-top:12px;border:1px solid #393346;border-radius:16px;background:linear-gradient(145deg,#171521,#101018);padding:14px}.panel h2{font-size:17px;margin:3px 0 6px}.muted{color:var(--muted);font-size:12px;line-height:1.5}.tag{display:inline-block;border:1px solid #64527f;background:#a78bfa17;color:#d8c7ff;border-radius:30px;padding:4px 8px;font-size:9px;font-weight:900;letter-spacing:1px}.task{margin-top:10px;padding:12px;border-radius:12px;background:#0a0a11;border:1px solid #302c3b;line-height:1.55}.task strong{color:#e6d9ff}.actions{display:flex;gap:8px;margin-top:10px}.btn{border:1px solid #9376c5;background:linear-gradient(110deg,#7654ac,#503577);color:white;border-radius:10px;padding:11px 14px;font-weight:850;flex:1}.btn:disabled{opacity:.4}.btn.alt{background:#191823;border-color:#494455}.small{font-size:10px;color:var(--muted);margin-top:9px}.hidden{display:none!important}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#272035;border:1px solid #8d75b4;border-radius:12px;padding:10px 14px;z-index:10;display:none}.installbar{font-size:11px;color:#c4bad8;margin:9px 2px}.installbar button{margin-left:8px}.legend{display:flex;gap:12px;flex-wrap:wrap;margin:10px 2px;color:#aaa3b5;font-size:10px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:#8e79b9}.dot.done{background:var(--green)}.dot.lock{background:#4a4554}.dot.sel{background:var(--gold)}
+@media(max-width:520px){.mapbox{min-height:510px}.map{height:510px}.stat{min-width:54px;padding:6px}.logo{font-size:18px}.hint{max-width:130px}.toolbar{flex-wrap:wrap}}
+</style></head><body><main class="app">
+<header class="head"><div><div class="sub">YOUR PERSONAL RPG PROGRESSION</div><div class="logo">DARK <em>REALM</em></div></div><div class="stats"><div class="stat"><small>XP</small><b id="xp">0</b></div><div class="stat"><small>LEVEL</small><b id="level">1</b></div><div class="stat"><small>CLEARED</small><b id="done">0</b></div></div></header>
+<div class="toolbar"><button class="tool primary" id="home">⌂ Ana harita</button><button class="tool" id="install" hidden>＋ Uygulamayı yükle</button><button class="tool" id="backup">Yedek al</button><button class="tool" id="restore">Yedek yükle</button><input id="file" type="file" accept="application/json" hidden></div>
+<div class="installbar" id="installHelp">Telefona yüklemek için: tarayıcı menüsü ⋮ → “Uygulamayı yükle” veya “Ana ekrana ekle”.</div>
+<div class="mapbox"><div class="maptitle" id="maptitle">WORLD TREE / MAIN PATH</div><div class="hint">Düğümlere dokun<br>Haritayı keşfet</div><svg class="map" id="map" viewBox="0 0 360 570" role="img" aria-label="Dallanan beceri ağacı"></svg></div>
+<div class="legend"><span><i class="dot"></i> Açık</span><span><i class="dot done"></i> Tamamlandı</span><span><i class="dot lock"></i> Kilitli</span><span><i class="dot sel"></i> Seçili</span></div>
+<section class="panel" id="detail"><span class="tag">WELCOME</span><h2>Bir düğüm seç</h2><p class="muted">Ortadaki karakter senin. Etrafındaki ana dallara dokunarak beceri ağacını aç. Her dal kendi alt dallarına ayrılır.</p></section>
+<p class="small">İlerleme bu tarayıcıda saklanır. Tarayıcı verilerini temizlemeden önce yedek al. XP boost yok; XP yalnızca tamamlanan görevlerden gelir.</p>
 </main><div class="toast" id="toast"></div>
 <script>
-const KEY="darkRealm.skillTree.v3";
-const ranks=["NOOB","BEGINNER","INTERMEDIATE","ADVANCED","PRO","GOD"];
-const branches=[
-{id:"cube",name:"Rubik Küpü",icon:"🧊",tasks:[
-["Cross Builder","Beyaz artıyı kur","Küpü karıştır. Beyaz artıyı, yan merkez renkleriyle eşleştirerek 5 farklı karıştırmada kur. Her denemeyi videoya al veya süreyi not et.","5 doğru cross / 5 deneme",35],
-["First Layer","İlk katman ustalığı","Beyaz artı + dört beyaz köşeyi doğru yerlerine yerleştir. Küpün diğer iki katmanını bozmadan 3 kez tamamla.","3 temiz ilk katman",45],
-["F2L Initiate","F2L başlangıcı","İlk iki katmanı beginner yöntemiyle tamamla. 5 karıştırmada en az 3 kez yardım almadan bitir.","3 / 5 başarılı F2L",60],
-["Two-Look OLL","Üst yüzü çöz","Kullandığın iki aşamalı OLL algoritmalarını çalış. 7 farklı üst yüz durumunu doğru tanı ve çöz.","7 durum doğru",80],
-["Speed Duel","Zaman avcısı","Resmî olmayan kişisel deneme: 10 solve yap, en iyi ve ortalama süreyi kaydet. Önceki ortalamanı en az %10 geliştir.","10 solve + kayıt + %10 gelişim",100]
+const KEY="darkRealm.visualTree.v4";
+const data=[
+{id:"body",label:"KAS",emoji:"💪",kind:"branch",desc:"Fiziksel güç ağacı",children:[
+{id:"chest",label:"GÖĞÜS",emoji:"🛡️",desc:"İtiş gücü ve kontrollü şınav",children:[
+{id:"chest1",label:"Duvar şınavı",task:"Duvar şınavı 2×8 yap. Vücudunu düz tut, kontrollü inip kalk. Set arası 60–90 saniye dinlen.",goal:"2 set × 8 temiz tekrar",xp:25},
+{id:"chest2",label:"Eğimli şınav",task:"Uygun yüksek ve sabit bir yüzeyde eğimli şınav 2×6 yap. Form bozulursa daha yüksek yüzeye dön.",goal:"2×6 kontrollü tekrar",xp:35}]},
+{id:"back",label:"SIRT",emoji:"🪽",desc:"Postür ve sırt kontrolü",children:[
+{id:"back1",label:"Kürek kemiği kontrolü",task:"Ayakta kürek kemiklerini nazikçe geriye-aşağı alıp bırak. 2×10 tekrar; omuzları kulaklara çekme.",goal:"2×10 kontrollü tekrar",xp:25},
+{id:"back2",label:"Bird-dog",task:"Dört ayak pozisyonunda karşı kol ve bacağı uzat. Her tarafta 2×6 tekrar; belini döndürme.",goal:"Her taraf 2×6",xp:35}]},
+{id:"shoulder",label:"OMUZ",emoji:"⚡",desc:"Omuz stabilitesi",children:[
+{id:"sh1",label:"Duvar kaydırma",task:"Sırtın duvara yakınken kollarını kontrollü biçimde yukarı-aşağı kaydır. Ağrısız aralıkta 2×8.",goal:"2×8 ağrısız tekrar",xp:25}]},
+{id:"arms",label:"KOLLAR",emoji:"🦾",desc:"Kol kasları alt ağacı",children:[
+{id:"biceps",label:"BICEPS",emoji:"💠",desc:"Dirsek bükme kuvveti",children:[
+{id:"bi1",label:"Biceps curl",task:"Hafif dambılla biceps curl 2×8 yap. Dirseklerini gövdene yakın tut, sallanma yapma.",goal:"2×8 kontrollü tekrar",xp:25},
+{id:"bi2",label:"Hammer curl",task:"Hafif dambılla hammer curl 2×8 yap. Bileğini düz tut, ağırlığı savurma.",goal:"2×8 kontrollü tekrar",xp:30}]},
+{id:"triceps",label:"TRICEPS",emoji:"🔱",desc:"Kol arka bölgesi",children:[
+{id:"tri1",label:"Duvar itişi",task:"Duvara dönük dur, ellerini omuz hizasına koy. Dirsekleri kontrollü büküp it. 2×10 tekrar.",goal:"2×10 temiz tekrar",xp:25}]},
+{id:"forearm",label:"ÖN KOL",emoji:"🧤",desc:"Bilek çevresi kontrolü",children:[
+{id:"fo1",label:"Bilek nötr kontrolü",task:"Ön kolunu destekle, bileğini düz ve rahat tutarak elini yavaşça açıp kapat. 2×10; ağrı olursa bırak.",goal:"2×10 rahat hareket",xp:20},
+{id:"fo2",label:"Havlu sıkma",task:"Yumuşak havluyu hafif kuvvetle 5 saniye sıkıp bırak. 5 tekrar; bilekte ağrı veya uyuşma olmamalı.",goal:"5 rahat tekrar",xp:25}]}
 ]},
-{id:"piano",name:"Piyano",icon:"🎹",tasks:[
-["Key Scout","Tuş haritası","Klavyede C4–G4 arasındaki beş notayı gözün kapalı olmadan, rastgele söylenen 20 notada doğru bul. Sonra C3–G3 için aynısını yap.","En az 18/20 doğru",35],
-["Staff Reader I","C4–C5 okuma","Nota Okuma Arenası'nda C4–C5 aralığında 20 soru çöz. En az 16 doğru yap; acele etmeden porte çizgilerini say.","16/20 doğru",50],
-["Staff Reader II","C5–C6 okuma","C5–C6 aralığında 20 soru çöz. Her notayı önce porte üzerindeki konumundan oku, sonra tuşta bul.","16/20 doğru",60],
-["Bass Gate","C3–C2 okuma","Bas anahtarı aralığında C3–C2 notalarını 20 soruda tanı. Arenada bu aralığı seçip 16 doğruya ulaş.","16/20 doğru",75],
-["Sight-Reading Boss","İlk bakışta çal","Daha önce çalışmadığın, başlangıç düzeyi 8 ölçülük bir notayı seç. Metronomu 60 BPM'e ayarla; durmadan iki kez çal ve yanlış ölçüleri not et.","2 kesintisiz deneme + hata kaydı",110]
+{id:"legs",label:"BACAK",emoji:"🏃",desc:"Alt vücut denge ve kuvvet",children:[
+{id:"leg1",label:"Sandalyeye squat",task:"Sabit sandalyeye kontrollü otur-kalk 2×8 yap. Dizlerin ayak yönünde kalsın.",goal:"2×8 kontrollü tekrar",xp:25},
+{id:"leg2",label:"Calf raise",task:"Destek alarak topuklarını kaldırıp indir. 2×10 tekrar; hareketi zıplamadan yap.",goal:"2×10 kontrollü tekrar",xp:25}]}
 ]},
-{id:"code",name:"Programlama",icon:"💻",tasks:[
-["Input / Output","İlk çalışan program","Python'da kullanıcıdan isim ve yaş al. İsimle selam ver; yaşı sayıya çevirip 5 yıl sonraki yaşı yazdır. Boş girişte düzgün uyarı ver.","Program 3 testte hatasız",35],
-["Decision Maker","Koşul sistemi","0–100 arası puan alan mini not hesaplayıcı yaz. 50 altı kaldı, 50–69 geçer, 70–84 iyi, 85+ çok iyi yazsın. 0–100 dışını reddetsin.","5 testin tamamı doğru",50],
-["Loop Dungeon","Döngü zindanı","1–100 arasındaki çift sayıları bulan program yaz. Ardından kullanıcıdan sayı alıp doğru tahmin edilene kadar devam eden sayı tahmin oyunu yap.","İki program da çalışıyor",65],
-["Inventory System","Envanter sistemi","Python listesiyle envanter yap: ekle, sil, listele, ara. Aynı eşya iki kez eklenmesin. Her işlemden sonra güncel listeyi göster.","4 özellik + 5 test",85],
-["Mini Project Boss","Mini proje boss'u","Terminalde çalışan yapılacaklar uygulaması yaz. Görev ekle, tamamlandı işaretle, sil, listele. Verileri JSON dosyasına kaydet ve yeniden açınca yükle.","Tüm özellikler + kalıcı kayıt",120]
+{id:"cube",label:"RUBİK KÜPÜ",emoji:"🧊",kind:"branch",desc:"3×3 çözüm ağacı",children:[
+{id:"cross",label:"CROSS",emoji:"✚",desc:"Beyaz artı",children:[{id:"cross1",label:"Cross 5/5",task:"Küpü 5 kez karıştır. Her seferinde beyaz artıyı kur ve yan renkleri merkezlerle eşleştir. Her denemenin süresini yaz.",goal:"5 denemede doğru cross",xp:35}]},
+{id:"f2l",label:"F2L",emoji:"🧩",desc:"İlk iki katman",children:[{id:"f2l1",label:"F2L başlangıç",task:"İlk iki katmanı beginner yöntemiyle çöz. 5 karıştırmanın en az 3'ünde yardım almadan tamamla.",goal:"3/5 başarılı F2L",xp:55}]},
+{id:"oll",label:"OLL",emoji:"☀️",desc:"Üst yüz yönlendirme",children:[{id:"oll1",label:"2-look OLL",task:"İki aşamalı OLL'deki temel durumları çalış. 7 farklı üst yüz durumunu tanı ve doğru algoritmayla çöz.",goal:"7 farklı durum",xp:65}]},
+{id:"pll",label:"PLL",emoji:"🔄",desc:"Son katman permütasyonu",children:[{id:"pll1",label:"2-look PLL",task:"2-look PLL durumlarını çalış. 5 farklı durumda doğru algoritmayı seçerek son katmanı tamamla.",goal:"5 doğru PLL durumu",xp:75}]},
+{id:"speed",label:"SPEED BOSS",emoji:"☠️",desc:"10 çözüm denemesi",children:[{id:"speed1",label:"10 solve boss",task:"10 tam çözüm yap. En iyi süreyi değil ortalama süreyi kaydet. Önceki ortalamanı en az %5 geliştir veya aynı seviyeyi 10 çözüm boyunca koru.",goal:"10 kayıtlı çözüm + ortalama",xp:100,boss:true}]}
 ]},
-{id:"japanese",name:"Japonca",icon:"鳥",tasks:[
-["Hiragana Scout","Hiragana temeli","あ〜そ satırlarını karışık sırada oku. 30 kartlık kendi testini yap; Latin harflerine bakmadan en az 27 doğru ver.","27/30 doğru",35],
-["Hiragana Clear","Tüm hiragana","Tüm temel hiragana karakterlerini karışık sırada oku. Küçük ゃゅょ ve っ içeren 15 örneği de çöz.","45/50 doğru",50],
-["Katakana Gate","Katakana temeli","ア〜ソ satırlarını ve ardından tüm temel katakanayı çalış. Karışık 40 karakter testinde 34 doğru yap.","34/40 doğru",60],
-["Sentence Reader","Cümle okuma","Öğrendiğin kelimelerle yazılmış 10 kısa Japonca cümleyi oku. Her cümlede özne/konu parçacığını ve fiili işaretle; çevirini yaz.","10 cümle + kontrol",80],
-["Reading Boss","Kısa metin boss'u","N5 seviyesinde daha önce görmediğin 100–150 karakterlik bir metin seç. Sözlük kullanmadan ana fikri yaz; sonra sözlükle kontrol edip 5 yeni kelime kaydet.","Ana fikir + 5 kelime",110]
+{id:"pen",label:"PEN SPINNING",emoji:"🖊️",kind:"branch",desc:"Kalem kontrol ve akış",children:[
+{id:"pencontrol",label:"KONTROL",desc:"Yavaş ve güvenli koordinasyon",children:[{id:"pen1",label:"Kalem kontrolü",task:"Ucu kapalı, hafif bir kalemle 2 dakika boyunca yavaş parmak koordinasyonu çalış. Kalemi fırlatma veya yüzüne yaklaştırma.",goal:"2 dakika kontrollü pratik",xp:20}]},
+{id:"penflow",label:"AKIŞ",desc:"Hareketleri bağlama",children:[{id:"pen2",label:"Geçiş çalışması",task:"Bildiğin iki güvenli temel kalem hareketini yavaşça arka arkaya bağla. 10 denemeden 5'inde kalemi düşürmeden bitir.",goal:"5 temiz geçiş",xp:35}]},
+{id:"penboss",label:"FLOW BOSS",emoji:"☠️",children:[{id:"pen3",label:"30 saniye akış",task:"30 saniyelik kayıt al. Yalnızca zaten güvenle bildiğin hareketleri kullan; kalemi göz ve yüzden uzak, yavaş ve kontrollü tut.",goal:"3 temiz seri",xp:60,boss:true}]}
 ]},
-{id:"chess",name:"Satranç",icon:"♟️",tasks:[
-["Board Vision","Tahta görüşü","Rastgele seçilen 20 kareyi (a1–h8) 5 saniye içinde söyle. Chess.com tahta koordinatları veya kendi kartlarınla test et.","18/20 doğru",35],
-["Opening Memory","Açılış hafızası","İspanyol Açılışı'nın 1.e4 e5 2.Nf3 Nc6 3.Bb5 dizisini iki renkle de kur. Her hamlenin amacını bir cümleyle yaz.","Dizi + 6 açıklama",50],
-["Tactic Hunter","Taktik avcısı","Chess.com'da kendi seviyene uygun 15 taktik çöz. Her hamleden önce rakibin tehdidini söyle; yanlışları tekrar çöz.","12/15 doğru",65],
-["Endgame Trial","Oyun sonu","Şah+piyon vs şah temel mat değil, terfi tekniğini çalış. 5 farklı konumda piyonunu güvenle terfi ettir; opposition kavramını açıkla.","5 konum + açıklama",80],
-["Calculation Boss","3 hamle hesapla","Bir oyunundan 3 kritik pozisyon seç. Her birinde en az 3 aday hamle yaz, varyantları hesapla, sonra motorla kontrol et.","3 analizli pozisyon",115]
+{id:"piano",label:"PİYANO",emoji:"🎹",kind:"branch",desc:"Nota okuma ve çalma",children:[
+{id:"notes",label:"NOTA OKUMA",desc:"Porte ve anahtarlar",children:[{id:"pn1",label:"C4–C5",task:"C4–C5 aralığındaki notaları porte üzerinde oku. 20 soruluk bir test hazırla ve en az 16 doğru yap.",goal:"16/20 doğru",xp:40},{id:"pn2",label:"C5–C6",task:"C5–C6 aralığında 20 nota oku; her notayı klavyede de bul.",goal:"16/20 doğru + tuşta bulma",xp:50},{id:"pn3",label:"C3–C4 ve C2–C3",task:"Bas anahtarıyla C3–C4 ve C2–C3 aralıklarını çalış. Her aralıkta 15 notalık testte en az 12 doğru yap.",goal:"Her aralık 12/15",xp:65}]},
+{id:"pieces",label:"ESERLER",desc:"Ritim ve müzikal kontrol",children:[{id:"pn4",label:"Metronom boss",task:"Kolay seviyede 8 ölçülük bir parçayı 60 BPM'de üç kez durmadan çal. Hatalı ölçüleri not al ve yavaşça tekrar et.",goal:"3 kesintisiz deneme",xp:75,boss:true}]}
 ]},
-{id:"english",name:"İngilizce",icon:"🌐",tasks:[
-["Core Words","Kelime çekirdeği","Seviyene uygun 25 yeni kelime seç. Her biriyle bir cümle yaz; ertesi gün Türkçe karşılıklarını kapatıp hatırla.","25 cümle + ertesi gün 20 doğru",35],
-["Listening Trial","Dinleme denemesi","3–5 dakikalık B1/B2 seviyesinde bir video izle. Altyazısız 10 anahtar bilgi yaz; sonra altyazıyla kontrol et.","7/10 bilgi doğru",50],
-["Grammar Forge","Dilbilgisi uygulaması","Present perfect, past simple ve past perfect için toplam 15 cümle yaz. Her zaman için 5 olumlu/olumsuz/soru örneği karıştır.","15 doğru cümle",65],
-["Speaking Room","Konuşma görevi","Bir konu seçip 2 dakika İngilizce konuşma kaydı al. En az 5 bağlaç kullan; kaydı dinleyip 5 düzeltme notu çıkar.","2 dk kayıt + 5 düzeltme",80],
-["Fluency Boss","Özet boss'u","5–8 dakikalık İngilizce bir içerik izle. 150–200 kelimelik İngilizce özet yaz; bilmediğin 5 kelimeyi bağlamdan tahmin et.","Özet + 5 kelime kontrolü",110]
+{id:"code",label:"PROGRAMLAMA",emoji:"💻",kind:"branch",desc:"Kodlama ve proje ağacı",children:[
+{id:"pybasics",label:"PYTHON TEMEL",desc:"Girdi, koşul, döngü",children:[{id:"py1",label:"Girdi/çıktı",task:"İsim ve yaş alan Python programı yaz. Yaşı sayıya çevirip 5 yıl sonraki yaşı yazdır; hatalı girişe uyarı ver.",goal:"3 testte hatasız",xp:35},{id:"py2",label:"Koşul sistemi",task:"0–100 puanı not aralığına çeviren program yaz. Sınır dışı değerleri reddet; 5 farklı test yap.",goal:"5/5 test",xp:45}]},
+{id:"projects",label:"PROJELER",desc:"Uygulamalı mini projeler",children:[{id:"py3",label:"Envanter",task:"Python listesiyle eşya ekle, sil, ara ve listele özellikleri olan terminal envanteri yaz. Aynı eşya iki kez eklenmesin.",goal:"4 özellik + 5 test",xp:70},{id:"py4",label:"Proje boss",task:"Görev ekleme, tamamlandı işaretleme, silme ve listeleme özellikli terminal uygulaması yaz. Verileri JSON'a kaydet ve tekrar açınca yükle.",goal:"Tüm özellikler çalışıyor",xp:110,boss:true}]}
 ]},
-{id:"typing",name:"Klavye",icon:"⌨️",tasks:[
-["Home Row","Parmak yerleşimi","keybr.com veya benzeri bir sitede 5 dakika sadece temel sıra çalış. Sonuç ekranındaki WPM ve doğruluğu kaydet.","En az %95 doğruluk",30],
-["Accuracy Run","Hatasız yazım","Monkeytype'ta 30 saniyelik 5 test yap. Ortalama doğruluğun %96 veya üstü olsun; hızdan önce doğruluğu koru.","5 test ort. %96+",45],
-["Speed Trial","Hız denemesi","60 saniyelik 5 test yap. En iyi sonucu değil, 5 testin ortalama WPM değerini kaydet.","Önceki ortalamadan +3 WPM",60],
-["Punctuation","Noktalama kontrolü","Türkçe 150 kelimelik bir paragrafı ekrandan bakarak yaz. Büyük harf, noktalama ve Türkçe karakterleri kontrol et.","En az %97 doğruluk",75],
-["Typing Boss","Tutarlılık boss'u","60 saniyelik 10 test yap. Son 5 testin ortalaması ilk 5 testten düşük olmasın; doğruluk %96+ olsun.","10 test + koşullar",100]
+{id:"chess",label:"SATRANÇ",emoji:"♟️",kind:"branch",desc:"Tahta görüşü ve hesaplama",children:[
+{id:"tactics",label:"TAKTİK",desc:"Çatal, şiş, açmaz",children:[{id:"ch1",label:"15 taktik",task:"Seviyene uygun 15 taktik çöz. Her hamleden önce rakibin tehdidini söyle; yanlış yaptıklarını yeniden çöz.",goal:"12/15 doğru",xp:45}]},
+{id:"analysis",label:"ANALİZ BOSS",desc:"Kendi oyununu incele",children:[{id:"ch2",label:"3 kritik pozisyon",task:"Kendi oyunlarından 3 kritik pozisyon seç. Her birinde 3 aday hamle yaz, varyantları hesapla, sonra motorla kontrol et.",goal:"3 yazılı analiz",xp:85,boss:true}]}
 ]},
-{id:"arm",name:"Kol Gücü",icon:"💪",tasks:[
-["Form Check","Teknik kontrol","Hafif dambılla biceps curl 2×8 ve duvar şınavı 2×8 yap. Hareketi kontrollü yap; ağrı olursa bırak. Set arası 60–90 sn dinlen.","Tüm tekrarlar kontrollü",30],
-["Steady Arms","Kontrollü tekrar","Haftada 2 ayrı günde biceps curl 2×10 ve hafif hammer curl 2×8 yap. Günler arasında en az 48 saat bırak.","2 antrenman tamam",45],
-["Push Gate","İtiş gücü","Duvar şınavından uygun eğimli yüzey şınavına geç. 2×8 temiz tekrar yap; belini düz tut, zorlanırsan daha yüksek yüzey seç.","2×8 düzgün form",60],
-["Grip Control","Tutuş dayanıklılığı","Yumuşak bir havluyu 10 saniye hafifçe sık, 5 kez tekrarla. Her tekrar arasında 20 saniye bırak; bilekte ağrı/uyuşma olmamalı.","5 kontrollü tekrar",70],
-["Iron Rival Boss","Rakip: Iron Rival","Bilek güreşi veya maksimum ağırlık denemesi yok. 2×10 hafif curl + 2×8 eğimli şınavı doğru formda tamamla. Setler arasında 90 sn dinlen; ağrı varsa dur.","Tüm setler ağrısız ve kontrollü",95]
+{id:"japanese",label:"JAPONCA",emoji:"鳥",kind:"branch",desc:"Kana ve okuma",children:[
+{id:"kana",label:"KANA",desc:"Hiragana ve katakana",children:[{id:"jp1",label:"Hiragana testi",task:"Temel hiragana karakterlerini karışık sırada oku. 40 soruluk testte en az 35 doğru yap.",goal:"35/40 doğru",xp:40},{id:"jp2",label:"Katakana testi",task:"Temel katakana karakterlerini karışık sırada oku. 40 soruluk testte en az 32 doğru yap.",goal:"32/40 doğru",xp:50}]},
+{id:"readjp",label:"OKUMA BOSS",desc:"Kısa metin",children:[{id:"jp3",label:"N5 kısa metin",task:"Daha önce görmediğin kısa N5 metnini sözlüksüz oku. Ana fikri Türkçe yaz; sonra 5 yeni kelimeyi çıkar.",goal:"Ana fikir + 5 kelime",xp:80,boss:true}]}
 ]},
-{id:"pen",name:"Pen Spinning",icon:"🖊️",tasks:[
-["Finger Control","Parmak kontrolü","Kalemle 2 dakika boyunca kalemi düşürmeden parmaklar arasında yavaşça döndürmeye çalış. Hız değil kontrol hedefle.","2 dk kontrollü pratik",25],
-["Charge Practice","Dairesel hareket","Kalemi başparmak ve işaret parmağı arasında güvenli şekilde tutup küçük dairesel hareketlerle 10 tekrar yap. 3 set; kalem ucunu kapalı tut.","3×10 kontrollü tekrar",35],
-["Consistency","Tutarlılık","Basit kalem döndürme hareketini 10 denemede kaydet. Kalemi düşürmeden tamamladığın deneme sayısını yaz.","En az 6/10",50],
-["Combo Flow","Akış kontrolü","İki basit kalem hareketini arka arkaya bağla. 10 denemede 5 temiz geçiş elde et.","5 temiz geçiş",65],
-["Flow Boss","Akış boss'u","30 saniyelik güvenli kalem akışı kaydı al. Kalem düşürmeden 3 temiz seri yap; hareketleri yavaş ve kontrollü tut.","3 temiz seri",85]
+{id:"english",label:"İNGİLİZCE",emoji:"🌐",kind:"branch",desc:"Dinleme, yazma ve konuşma",children:[
+{id:"listen",label:"DİNLEME",desc:"B1/B2 içerik",children:[{id:"en1",label:"Dinleme görevi",task:"3–5 dakikalık B1/B2 video izle. Altyazısız 10 bilgi yaz; sonra kontrol et.",goal:"7/10 bilgi doğru",xp:40}]},
+{id:"write",label:"YAZMA BOSS",desc:"Özet yazma",children:[{id:"en2",label:"150 kelime özet",task:"5–8 dakikalık İngilizce içerik izle. 150–200 kelimelik özet yaz ve 5 yeni kelimeyi kontrol et.",goal:"Özet + 5 kelime",xp:80,boss:true}]}
+]},
+{id:"typing",label:"KLAVYE",emoji:"⌨️",kind:"branch",desc:"Yazma hızı ve doğruluk",children:[
+{id:"accuracy",label:"DOĞRULUK",desc:"Önce temiz yazım",children:[{id:"ty1",label:"5 test",task:"30 saniyelik 5 yazma testi yap. Ortalama doğruluğun en az %96 olsun.",goal:"5 test ort. %96+",xp:35}]},
+{id:"speedboss",label:"HIZ BOSS",desc:"Tutarlılık",children:[{id:"ty2",label:"10 test",task:"60 saniyelik 10 test yap. Son 5 testin ortalaması ilk 5 testten düşük olmasın; doğruluk %96+ olsun.",goal:"10 test + koşullar",xp:70,boss:true}]}
 ]}
 ];
-let state={xp:0,done:[],bosses:[],selected:"cube",piano:{range:"C4-C5",correct:0,attempts:0,streak:0}};
-const old=localStorage.getItem("playerSkillTree.v2");
-try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved)state={...state,...saved};else if(old){const v=JSON.parse(old);state.xp=v.xp||0;state.done=[];}}catch(e){}
-function save(){localStorage.setItem(KEY,JSON.stringify(state));}
-function toast(t){const el=document.getElementById("toast");el.textContent=t;el.style.display="block";setTimeout(()=>el.style.display="none",1900)}
-function getBranch(){return branches.find(b=>b.id===state.selected)||branches[0]}
-function rankFor(n){return ranks[Math.min(5,Math.floor(n/1))]||"NOOB"}
-function nodeId(b,i){return b.id+":"+i}
-function isDone(b,i){return state.done.includes(nodeId(b,i))}
-function isUnlocked(b,i){return i===0||isDone(b,i-1)}
-function render(){
- document.getElementById("xp").textContent=state.xp;
- document.getElementById("completed").textContent=state.done.length;
- document.getElementById("bosses").textContent=state.bosses.length;
- let total=branches.reduce((a,b)=>a+b.tasks.length,0),done=state.done.filter(x=>!x.startsWith("legacy:")).length;
- document.getElementById("globalProgress").style.width=(done/total*100)+"%";
- document.getElementById("playerRank").textContent=done>=branches.length*5?"GOD":done>=branches.length*4?"PRO":done>=branches.length*3?"ADVANCED":done>=branches.length*2?"INTERMEDIATE":done>=branches.length?"BEGINNER":"NOOB";
- document.getElementById("branchCount").textContent=done+" / "+total;
- document.getElementById("tabs").innerHTML=branches.map(b=>`<button class="tab ${state.selected===b.id?"active":""}" data-branch="${b.id}">${b.icon} ${b.name}</button>`).join("");
- document.querySelectorAll("[data-branch]").forEach(x=>x.onclick=()=>{state.selected=x.dataset.branch;save();render()});
- const b=getBranch();document.getElementById("branchName").textContent=b.name;document.getElementById("branchType").textContent=b.id.toUpperCase()+" BRANCH";
- const count=b.tasks.filter((t,i)=>isDone(b,i)).length;document.getElementById("branchRank").textContent=ranks[Math.min(5,count)];
- document.getElementById("tree").innerHTML=b.tasks.map((t,i)=>{let done=isDone(b,i),unlocked=isUnlocked(b,i),boss=i===b.tasks.length-1;return `<div class="node-wrap"><button class="node ${done?"done":unlocked?"unlocked":"locked"} ${boss?"boss":""}" data-node="${i}" ${unlocked?"":"disabled"}><span class="orb">${done?"✓":boss?"☠":unlocked?"◆":"🔒"}</span><span><strong>${t[0]}</strong><small>${ranks[Math.min(5,i)]} · ${t[1]}</small></span><span class="status">${done?"CLEARED":boss?"BOSS":unlocked?"OPEN":"LOCKED"}</span></button></div>`}).join("");
- document.querySelectorAll("[data-node]").forEach(x=>x.onclick=()=>showNode(+x.dataset.node));
- if(b.id==="piano")document.getElementById("pianoGame").classList.remove("hidden");else document.getElementById("pianoGame").classList.add("hidden");
- renderPianoStats();
+let state={xp:0,done:[],path:[],selected:null};try{state={...state,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){}
+let currentNodes=data,selectedNode=null,installPrompt=null;
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function allNodes(nodes=data){let a=[];for(const n of nodes){a.push(n);if(n.children)a=a.concat(allNodes(n.children))}return a}
+function findNode(id,nodes=data){for(const n of nodes){if(n.id===id)return n;if(n.children){let x=findNode(id,n.children);if(x)return x}}}
+function isDone(n){return state.done.includes(n.id)}
+function canOpenAtLevel(n){let root=state.path.length?findNode(state.path[state.path.length-1]):null;let siblings=root?(root.children||[]):data;let idx=siblings.findIndex(x=>x.id===n.id);if(idx<=0||!n.task)return true;let prev=siblings[idx-1];return !prev.task||isDone(prev)}
+function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",1800)}
+function enter(n){state.path.push(n.id);state.selected=n.id;save();render()}
+function back(){if(state.path.length)state.path.pop();state.selected=state.path.length?state.path[state.path.length-1]:null;save();render()}
+function makeLayout(){
+ let svg=document.getElementById("map"),W=360,H=570,html="";
+ let root=state.path.length?findNode(state.path[state.path.length-1]):null;
+ let nodes=root?(root.children||[]):data;
+ document.getElementById("maptitle").textContent=root?root.label+" / SKILL BRANCH":"WORLD TREE / MAIN PATH";
+ // central avatar
+ html+=`<defs><radialGradient id="aura"><stop stop-color="#a78bfa" stop-opacity=".22"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient></defs><circle cx="180" cy="285" r="96" fill="url(#aura)"/>`;
+ const positions=nodes.length<=3?[[180,115],[75,390],[285,390]]:nodes.length<=5?[[180,92],[65,235],[295,235],[105,440],[255,440]]:[[180,82],[65,190],[295,190],[65,365],[295,365],[180,490],[180,285]];
+ const cx=180,cy=285;
+ // draw spokes behind nodes, branches connect from central character
+ html+='<g class="links">';
+ nodes.forEach((n,i)=>{let p=positions[i]||[180,80+i*65];html+=`<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" class="${isDone(n)?"done":""}"/>`});
+ html+='</g>';
+ html+=`<g class="avatar"><circle class="glow" cx="180" cy="285" r="57"/><circle class="body" cx="180" cy="244" r="17"/><path class="body" d="M158 266 Q180 251 202 266 L211 326 Q195 337 180 333 Q165 337 149 326Z"/><path class="body" d="M157 270 L134 314 L143 320 L166 290 M203 270 L226 314 L217 320 L194 290 M160 329 L151 367 L164 369 L180 337 L196 369 L209 367 L200 329"/><text x="180" y="390">YOU</text></g>`;
+ nodes.forEach((n,i)=>{let [x,y]=positions[i]||[180,80+i*65],done=isDone(n),locked=!canOpenAtLevel(n),sel=state.selected===n.id,r= n.children?30:25;
+ html+=`<g class="node ${done?"done":""} ${locked?"locked":""} ${sel?"selected":""}" data-id="${n.id}" tabindex="0"><circle cx="${x}" cy="${y}" r="${r}"/><text class="emoji" x="${x}" y="${y-4}">${n.emoji||"◆"}</text><text x="${x}" y="${y+10}">${n.label.length>12?n.label.slice(0,12):n.label}</text>${n.children?`<text class="tiny" x="${x}" y="${y+42}">＋ ${n.children.length} NODES</text>`:done?`<text class="tiny" x="${x}" y="${y+39}">CLEARED</text>`:""}</g>`});
+ svg.innerHTML=html;
+ svg.querySelectorAll("[data-id]").forEach(el=>{let n=findNode(el.dataset.id);el.addEventListener("click",()=>select(n));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(n)}})});
 }
-function showNode(i){
- const b=getBranch(),t=b.tasks[i],done=isDone(b,i),boss=i===b.tasks.length-1;
- const rivals={cube:["Cross Phantom","Layer Warden","F2L Specter","OLL Oracle","Chrono King"],piano:["Keykeeper","Treble Wisp","High Note Duelist","Bass Sentinel","Sightread Monarch"],code:["Bug Goblin","Logic Knight","Loop Reaper","Data Keeper","Compiler Dragon"],japanese:["Kana Slime","Hiragana Shade","Katakana Oni","Sentence Ronin","Reading Yokai"],chess:["Square Scout","Opening Fox","Tactic Hunter","Endgame Knight","Calculation King"],english:["Word Thief","Listening Ghost","Grammar Mage","Speaking Rival","Fluency Dragon"],typing:["Key Tapper","Accuracy Bot","Speed Runner","Punctuation Phantom","WPM Overlord"],arm:["Form Goblin","Curl Warden","Push Sentinel","Grip Phantom","Iron Rival"],pen:["Finger Trickster","Orbit Shade","Control Bot","Combo Rogue","Flow Master"]};
- const rival=(rivals[b.id]||[])[i]||"Realm Rival";
- document.getElementById("detail").innerHTML=`<div class="eyebrow">${b.name.toUpperCase()} / NODE ${i+1}</div><h3>${boss?"☠ ":""}${t[0]}</h3><span class="pill">${ranks[Math.min(5,i)]} ${boss?"BOSS FIGHT":"RIVAL DUEL"}</span><div class="task"><b>Rakip: ${rival}</b><p>Bu düğümün rakibini, aşağıdaki başarı koşulunu eksiksiz tamamlayarak geçiyorsun.</p></div><div class="task"><b>Görev</b><p>${t[1]}</p><b>Uygulama adımları</b><ol>${t[2].split(". ").filter(Boolean).map(s=>`<li>${s.replace(/[.]$/,"")}.</li>`).join("")}</ol><b>Başarı koşulu</b><p>${t[3]}</p></div><div class="row"><div class="stat"><small>ÖDÜL</small><strong>+${t[4]} XP</strong></div><div class="stat"><small>DURUM</small><strong style="font-size:14px">${done?"CLEARED":"ACTIVE"}</strong></div></div>${done?'<p class="notice">Bu düğüm tamamlandı. Sonraki düğüm açıldıysa haritada görebilirsin.</p>':`<button class="btn" id="completeNode">GÖREVİ TAMAMLADIM · +${t[4]} XP</button>`}<p class="notice">Dürüst kayıt sistemi: Görevi gerçekten yaptıktan sonra tamamlandı olarak işaretle. Boss yenilgisi ilerlemeyi silmez; tekrar deneyebilirsin.</p>`;
- const btn=document.getElementById("completeNode");if(btn)btn.onclick=()=>{const id=nodeId(b,i);if(!state.done.includes(id)){state.done.push(id);state.xp+=t[4];if(boss)state.bosses.push(id);save();render();showNode(i);toast(boss?"BOSS DEFEATED! Yeni rank açıldı.":"Düğüm açıldı! +"+t[4]+" XP")}};
+function select(n){
+ selectedNode=n;state.selected=n.id;save();makeLayout();
+ let has=!!n.children,done=isDone(n);
+ let crumb=state.path.map(id=>findNode(id)?.label).filter(Boolean).join(" / ");
+ let detail=document.getElementById("detail");
+ detail.innerHTML=`<span class="tag">${n.boss?"☠ BOSS NODE":has?"BRANCH NODE":"CHALLENGE NODE"}</span><h2>${n.emoji||"◆"} ${n.label}</h2><p class="muted">${n.desc||"Bu düğümün görevini tamamlayarak ilerle."}</p>${has?`<div class="task"><strong>Bu dalda ${n.children.length} alt düğüm var.</strong><p class="muted">Dalı açarak alt becerileri ve görevleri haritada gör.</p></div><div class="actions"><button class="btn" id="expand">DALI AÇ →</button></div>`:`<div class="task"><strong>UYGULAMALI GÖREV</strong><p>${n.task||"Görev açıklaması hazırlanıyor."}</p><strong>BAŞARI KOŞULU</strong><p>${n.goal||"Görevi belirtilen şekilde tamamla."}</p><strong>ÖDÜL</strong><p>+${n.xp||0} XP ${n.boss?" · BOSS ÖDÜLÜ":""}</p></div>${done?'<p class="muted">Bu görev tamamlandı. İlerlemen kaydedildi.</p>':`<div class="actions"><button class="btn" id="claim">GÖREVİ TAMAMLADIM · +${n.xp||0} XP</button></div>`}`}<div class="actions"><button class="btn alt" id="back">${state.path.length?"← Üst dala dön":"Harita görünümünde kal"}</button></div><p class="small">Görevi gerçekten yaptıktan sonra tamamlandı olarak işaretle. Boss yenilgisi ilerlemeni silmez; tekrar deneyebilirsin.</p>`;
+ if(!has&&!canOpenAtLevel(n)){detail.innerHTML=`<span class="tag">LOCKED NODE</span><h2>🔒 ${n.label}</h2><p class="muted">Bu düğüm henüz açılmadı. Önce aynı daldaki bir önceki görevi tamamlamalısın.</p><div class="task"><strong>Gereken adım</strong><p>Önceki düğümü tamamla; sonra bu düğüm açılacak.</p></div><button class="btn alt" id="back">← Geri</button>`;document.getElementById("back").onclick=()=>{if(state.path.length)back();else render()};return;}\n if(has)document.getElementById("expand").onclick=()=>enter(n);
+ if(!has&&!done)document.getElementById("claim").onclick=()=>{state.done.push(n.id);state.xp+=(n.xp||0);save();toast(n.boss?"BOSS DEFEATED!":"Düğüm tamamlandı! +"+n.xp+" XP");render();select(n)};
+ document.getElementById("back").onclick=()=>{if(state.path.length)back();else{selectedNode=null;state.selected=null;save();document.getElementById("detail").innerHTML='<span class="tag">WORLD TREE</span><h2>Harita</h2><p class="muted">Bir düğüm seçerek dalı keşfet.</p>'}};
+ updateStats();
 }
-const noteNames=["C","D","E","F","G","A","B"];
-let currentNote=null,answered=false;
-function noteList(range){let [lo,hi]=range.split("-");let a=+lo.slice(1),b=+hi.slice(1),low=lo[0],high=hi[0];let arr=[];for(let o=Math.min(a,b);o<=Math.max(a,b);o++)for(let n of noteNames){let s=n+o;if((o> a||n>=low)&&(o< b||n<=high))arr.push(s)}return arr.filter(x=>{let [n,o]=[x[0],+x.slice(1)];let v=o*7+noteNames.indexOf(n);return v>=((a*7)+noteNames.indexOf(low))&&v<=((b*7)+noteNames.indexOf(high))})}
-function drawNote(name){
- const svg=document.getElementById("staff");let lines=[65,79,93,107,121];let [n,o]=[name[0],+name.slice(1)];let di=o*7+noteNames.indexOf(n);
- // Treble staff bottom E4 (index 4*7+2), bass bottom G2 (2*7+4)
- let bass=state.piano.range==="C3-C4"||state.piano.range==="C2-C3";
- let bottom=bass?(2*7+4):(4*7+2);let pos=bottom-di;let y=121-pos*7;
- let ledger="";for(let ly=135;ly>=y;ly-=14){if(ly<121&&((121-ly)/7)%2===0)ledger+=`<line x1="118" x2="202" y1="${ly}" y2="${ly}" stroke="#aaa5b8" stroke-width="1"/>`}
- svg.innerHTML=`<g stroke="#aaa5b8" stroke-width="1">${lines.map(y=>`<line x1="42" x2="278" y1="${y}" y2="${y}"/>`).join("")}</g><text x="52" y="112" font-size="67" fill="#c4b5fd">${bass?"𝄢":"𝄞"}</text>${ledger}<ellipse cx="160" cy="${y}" rx="8" ry="5.5" fill="#f5f0ff" transform="rotate(-18 160 ${y})"/><line x1="168" x2="168" y1="${y}" y2="${y-34}" stroke="#f5f0ff" stroke-width="2"/><text x="160" y="166" font-size="11" text-anchor="middle" fill="#9995aa">${bass?"BAS ANAHTARI":"SOL ANAHTARI"}</text>`;
-}
-function newNote(){let list=noteList(state.piano.range);currentNote=list[Math.floor(Math.random()*list.length)];answered=false;drawNote(currentNote);let choices=[currentNote];while(choices.length<4){let x=list[Math.floor(Math.random()*list.length)];if(!choices.includes(x))choices.push(x)}choices.sort(()=>Math.random()-.5);document.getElementById("answers").innerHTML=choices.map(x=>`<button data-answer="${x}">${x}</button>`).join("");document.querySelectorAll("[data-answer]").forEach(x=>x.onclick=()=>answer(x.dataset.answer));document.getElementById("feedback").textContent="Notayı tanı ve seç."}
-function answer(x){if(answered)return;answered=true;state.piano.attempts++;if(x===currentNote){state.piano.correct++;state.piano.streak++;document.getElementById("feedback").textContent="DOĞRU! +1 nota";}else{state.piano.streak=0;document.getElementById("feedback").textContent="Yanlış. Doğru cevap: "+currentNote;}save();renderPianoStats();document.querySelectorAll("[data-answer]").forEach(b=>{if(b.dataset.answer===currentNote)b.style.borderColor="#4ade80";else if(b.dataset.answer===x)b.style.borderColor="#fb7185"})}
-function renderPianoStats(){let p=state.piano;document.getElementById("streak").textContent=p.streak;document.getElementById("correct").textContent=p.correct;document.getElementById("attempts").textContent=p.attempts;document.getElementById("clefLabel").textContent=(p.range==="C3-C4"||p.range==="C2-C3"?"Bas anahtarı":"Sol anahtarı")+" · "+p.range}
-document.querySelectorAll("[data-range]").forEach(x=>x.onclick=()=>{state.piano.range=x.dataset.range;document.querySelectorAll("[data-range]").forEach(y=>y.classList.toggle("active",y===x));save();newNote();renderPianoStats()});
-document.getElementById("nextNote").onclick=newNote;
-document.getElementById("resetScore").onclick=()=>{state.piano.correct=state.piano.attempts=state.piano.streak=0;save();renderPianoStats();newNote()};
-document.getElementById("export").onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="dark-realm-backup.json";a.click();URL.revokeObjectURL(a.href)};
-document.getElementById("importBtn").onclick=()=>document.getElementById("file").click();
-document.getElementById("file").onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.done)||typeof d.xp!=="number")throw 0;state={...state,...d};save();render();toast("Yedek yüklendi")}catch(e){toast("Yedek okunamadı")}};
-document.getElementById("reset").onclick=()=>{if(confirm("Tüm ilerleme ve XP silinsin mi? Bu işlem geri alınamaz.")){localStorage.removeItem(KEY);state={xp:0,done:[],bosses:[],selected:"cube",piano:{range:"C4-C5",correct:0,attempts:0,streak:0}};save();render();toast("İlerleme sıfırlandı")}};
-render();newNote();
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+function render(){updateStats();makeLayout();if(state.selected){let n=findNode(state.selected);if(n)select(n)}else document.getElementById("detail").innerHTML='<span class="tag">WORLD TREE</span><h2>Bir düğüm seç</h2><p class="muted">Ortadaki karakter senin. Etrafındaki ana dallara dokunarak beceri ağacını aç. Alt dallar yeni düğümler ve görevler açar.</p>'}
+function updateStats(){document.getElementById("xp").textContent=state.xp;document.getElementById("level").textContent=1+Math.floor(state.xp/250);document.getElementById("done").textContent=state.done.length}
+document.getElementById("home").onclick=()=>{state.path=[];state.selected=null;selectedNode=null;save();render()};
+document.getElementById("backup").onclick=()=>{let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.href=u;a.download="dark-realm-save.json";a.click();URL.revokeObjectURL(u)};
+document.getElementById("restore").onclick=()=>document.getElementById("file").click();
+document.getElementById("file").onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.done)||typeof d.xp!=="number")throw 0;state={...state,...d};save();render();toast("Yedek yüklendi")}catch(e){toast("Yedek dosyası okunamadı")}};
+document.getElementById("install").onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;document.getElementById("install").hidden=true}else toast("Tarayıcı menüsünden Ana ekrana ekle seç.")};
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;document.getElementById("install").hidden=false});
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+render();
 </script></body></html>

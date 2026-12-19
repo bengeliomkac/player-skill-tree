@@ -1,6 +1,2 @@
-DARK REALM v3
-1. GitHub Pages deposunda index.html, manifest.webmanifest, sw.js ve icon.svg dosyalarını yenileriyle değiştir.
-2. README.md ve .github klasörünü silme.
-3. Siteyi bir kez internet varken aç. Sonrasında service worker sayesinde çevrimdışı açılabilir.
-4. İlerleme bu cihazın tarayıcı depolamasında tutulur. Ayarlar bölümünden JSON yedeği al.
-Not: Eski v2 verisi otomatik XP/düğüm eşlemesi yapmaz; eski dosyalar silinmeden önce yedeklenebilir.
+DARK REALM v4 — Visual Skill Tree
+Upload and overwrite index.html, manifest.webmanifest, sw.js, icon.svg in the root of your GitHub Pages repository. Keep README.md and .github. Open the Pages URL once online, then install from the browser menu or the in-app install button when supported. Save data is local to the browser; export a JSON backup before clearing browser data.
