@@ -126,6 +126,49 @@ button,input{font:inherit} button{cursor:pointer}
  .skill-tool{padding:8px 9px}
 }
 
+
+/* LifeOS v3: quests, reset timers and statistics */
+.life-page{display:none}
+.quest-period-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.period-panel,.challenge-panel,.chart-panel{padding:20px}
+.period-reset{font-size:10px;color:#bba0ff;font-weight:800;letter-spacing:.5px}
+.period-sub{color:var(--muted,#9298ad);font-size:12px;line-height:1.6;margin:8px 0 16px}
+.mission-list{display:flex;flex-direction:column;gap:10px}
+.mission{border:1px solid rgba(160,150,205,.15);border-radius:13px;padding:13px;background:rgba(255,255,255,.018)}
+.mission-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.mission-name{font-size:13px;font-weight:800;color:#edf0ff}
+.mission-desc{font-size:11px;color:var(--muted,#9298ad);margin-top:5px;line-height:1.5}
+.mission-meta{display:flex;gap:12px;flex-wrap:wrap;color:#bba0ff;font-size:10px;margin-top:10px}
+.mission-controls{display:flex;align-items:center;gap:8px;margin-top:12px}
+.counter-btn,.mission-complete{border:1px solid rgba(177,151,255,.35);background:rgba(145,112,255,.12);color:#e8ddff;border-radius:8px;padding:7px 11px;font-weight:800;cursor:pointer}
+.counter-btn:disabled,.mission-complete:disabled{opacity:.35;cursor:not-allowed}
+.counter-value{font-size:12px;color:#fff;min-width:56px;text-align:center;font-weight:800}
+.mission-progress{height:5px;background:#25263a;border-radius:9px;overflow:hidden;margin-top:10px}
+.mission-progress span{display:block;height:100%;background:linear-gradient(90deg,#8c6cff,#c49aff);border-radius:9px}
+.mission-done{border-color:rgba(92,205,158,.35);background:rgba(70,180,130,.06)}
+.mission-done .mission-name:after{content:"  ✓";color:#65d9a4}
+.extreme-mark{color:#ff7b9c;font-weight:900;margin-right:5px}
+.challenge-panel{margin-top:18px}
+.period-footer{border-top:1px solid rgba(160,150,205,.14);margin-top:14px;padding-top:12px;display:flex;justify-content:space-between;color:#aeb2c7;font-size:11px}
+.stats-overview{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.metric-card{padding:18px}
+.metric-label{font-size:10px;color:#a8abc0;font-weight:800;letter-spacing:.7px}
+.metric-value{font-size:28px;font-weight:900;margin:9px 0;color:#f2edff}
+.metric-foot{font-size:10px;color:#858ba4}
+.chart-panel{margin-top:18px}
+.weekly-chart{height:180px;display:flex;align-items:end;justify-content:space-around;gap:12px;padding:16px 8px 0}
+.chart-day{height:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:8px}
+.chart-bar-wrap{height:130px;width:100%;display:flex;align-items:end;justify-content:center}
+.chart-bar{width:min(34px,70%);min-height:3px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#bd9aff,#7354d8)}
+.chart-count{font-size:10px;color:#c8c0e8}
+.chart-label{font-size:10px;color:#9196ae}
+.activity-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:4px 0}
+.activity-item{padding:12px;border-radius:10px;background:rgba(255,255,255,.025)}
+.activity-item b{display:block;font-size:18px;color:#e8ddff;margin-bottom:4px}
+.activity-item span{font-size:10px;color:#9ca1b6}
+@media(max-width:900px){.quest-period-grid{grid-template-columns:1fr}.stats-overview{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.period-panel,.challenge-panel,.chart-panel{padding:14px}.period-footer{font-size:10px}.activity-summary{grid-template-columns:1fr 1fr}.metric-card{padding:13px}.metric-value{font-size:23px}}
+
 </style>
 </head>
 <body>
@@ -138,7 +181,7 @@ button,input{font:inherit} button{cursor:pointer}
    <div class="statline"><span>ENERGY</span><span>85/100</span></div><div class="bar red"><span style="width:85%"></span></div>
    <div class="statline"><span>FOCUS</span><span>60/100</span></div><div class="bar blue"><span style="width:60%"></span></div>
   </section>
-  <nav class="nav" aria-label="Ana menü">
+  <nav class="nav" aria-label="Main menu">
    <button class="active" data-page="Dashboard"><span class="ico">⌂</span> DASHBOARD</button>
    <button data-page="Tasks"><span class="ico">☑</span> TASKS</button>
    <button data-page="Projects"><span class="ico">▱</span> PROJECTS</button>
@@ -155,11 +198,11 @@ button,input{font:inherit} button{cursor:pointer}
  </aside>
  <main class="main">
   <header class="topbar">
-   <label class="search">⌕ <input id="search" placeholder="Search quests, projects..."></label>
+   <label class="search">⌕ <input id="search" placeholder="Search quests, projects, skills..."></label>
    <div class="top-actions"><button class="icon-btn" title="Notifications">♧</button><button class="icon-btn" title="Profile">♙</button></div>
   </header>
   <div class="content">
-   <section class="welcome"><div class="eyebrow">WELCOME BACK, ADVENTURER!</div><p>Ready to make progress? You have 3 active quests waiting.</p></section>
+   <section class="welcome"><div class="eyebrow">WELCOME BACK!</div><p>Ready to make progress? Your next challenge is waiting.</p></section>
    <div class="dashboard">
     <div class="leftcol">
      <section class="panel stats-panel">
@@ -172,22 +215,22 @@ button,input{font:inherit} button{cursor:pointer}
       </div>
      </section>
      <section class="panel quests-panel">
-      <div class="panel-head"><div class="panel-title">ACTIVE QUESTS</div><button class="view-btn" data-page="Tasks">VIEW ALL</button></div>
+      <div class="panel-head"><div class="panel-title">FEATURED QUESTS</div><button class="view-btn" data-page="Tasks">VIEW ALL</button></div>
       <div class="quest-list" id="questList">
        <article class="quest" data-search="complete project proposal research competitors executive summary budget breakdown">
-        <div class="quest-top"><div><div class="quest-name">Complete Project Proposal <span class="pill high">HIGH</span></div><div class="quest-desc">Finish the project proposal document</div></div><span>›</span></div>
+        <div class="quest-top"><div><div class="quest-name">Build Your First Project <span class="pill high">HIGH</span></div><div class="quest-desc">Make progress on one active project</div></div><span>›</span></div>
         <div class="quest-reward"><span>✧ 50 XP</span><span>◉ 25 COINS</span><span>◷ 2 hours</span></div>
         <div class="progress-label"><span>PROGRESS</span><span>75%</span></div><div class="progress"><span style="width:75%"></span></div>
         <div class="steps"><span class="done">● Research competitors</span><span class="done">● Write executive summary</span><span class="done">● Create budget breakdown</span><span>○ Review and submit</span></div>
        </article>
        <article class="quest" data-search="daily exercise routine workout movement">
-        <div class="quest-top"><div><div class="quest-name">Daily Movement Routine <span class="pill medium">MEDIUM</span></div><div class="quest-desc">Complete your planned movement session</div></div><span>›</span></div>
+        <div class="quest-top"><div><div class="quest-name">Daily Skill Practice <span class="pill medium">MEDIUM</span></div><div class="quest-desc">Complete one planned skill-practice session</div></div><span>›</span></div>
         <div class="quest-reward"><span>✧ 20 XP</span><span>◉ 10 COINS</span><span>◷ Today</span></div>
         <div class="progress-label"><span>PROGRESS</span><span>0%</span></div><div class="progress"><span style="width:0%"></span></div>
         <div class="steps"><span>○ Warm up</span><span>○ Complete planned session</span><span>○ Cool down</span></div>
        </article>
        <article class="quest" data-search="read learn study focus">
-        <div class="quest-top"><div><div class="quest-name">Focused Learning <span class="pill low">LOW</span></div><div class="quest-desc">Spend one focused session learning something new</div></div><span>›</span></div>
+        <div class="quest-top"><div><div class="quest-name">Focused Learning Session <span class="pill low">LOW</span></div><div class="quest-desc">Spend one focused session learning something new</div></div><span>›</span></div>
         <div class="quest-reward"><span>✧ 15 XP</span><span>◉ 5 COINS</span><span>◷ Today</span></div>
         <div class="progress-label"><span>PROGRESS</span><span>0%</span></div><div class="progress"><span style="width:0%"></span></div>
         <div class="steps"><span>○ Choose a topic</span><span>○ Complete a focused session</span><span>○ Write one takeaway</span></div>
@@ -216,31 +259,66 @@ button,input{font:inherit} button{cursor:pointer}
     </div>
    </div>
   </div>
+
+  <section class="content life-page" id="tasksPage" style="display:none">
+   <section class="welcome"><div class="eyebrow">QUEST BOARD</div><p>Build momentum with daily missions and longer weekly challenges.</p></section>
+   <div class="quest-period-grid">
+    <section class="panel period-panel">
+     <div class="panel-head"><div class="panel-title">DAILY QUESTS</div><span class="period-reset" id="dailyReset">RESET IN --:--:--</span></div>
+     <p class="period-sub">Your daily missions refresh every day at midnight (local time).</p>
+     <div id="dailyQuestList" class="mission-list"></div>
+     <div class="period-footer"><span id="dailyProgress">0 / 0 completed</span><span id="dailyXp">0 XP earned</span></div>
+    </section>
+    <section class="panel period-panel">
+     <div class="panel-head"><div class="panel-title">WEEKLY QUESTS</div><span class="period-reset" id="weeklyReset">RESET IN --d --:--:--</span></div>
+     <p class="period-sub">Weekly missions refresh every Monday at midnight (local time).</p>
+     <div id="weeklyQuestList" class="mission-list"></div>
+     <div class="period-footer"><span id="weeklyProgress">0 / 0 completed</span><span id="weeklyXp">0 XP earned</span></div>
+    </section>
+   </div>
+   <section class="panel challenge-panel">
+    <div class="panel-head"><div class="panel-title">! EXTREME CHALLENGES</div><span class="pill high">OPTIONAL · HARD</span></div>
+    <p class="period-sub">Unreasonably difficult bonus missions. These are optional — attempt them when you are ready.</p>
+    <div id="extremeQuestList" class="mission-list"></div>
+   </section>
+  </section>
+  <section class="content life-page" id="statisticsPage" style="display:none">
+   <section class="welcome"><div class="eyebrow">YOUR PROGRESS</div><p>See what you have completed and how your consistency is changing over time.</p></section>
+   <div class="stats-overview">
+    <article class="panel metric-card"><div class="metric-label">TOTAL XP EARNED</div><div class="metric-value" id="statTotalXp">0</div><div class="metric-foot">From completed quests and skills</div></article>
+    <article class="panel metric-card"><div class="metric-label">QUESTS COMPLETED</div><div class="metric-value" id="statQuests">0</div><div class="metric-foot">Daily + weekly missions</div></article>
+    <article class="panel metric-card"><div class="metric-label">SKILLS COMPLETED</div><div class="metric-value" id="statSkills">0</div><div class="metric-foot">Skill Tree challenges</div></article>
+    <article class="panel metric-card"><div class="metric-label">CURRENT LEVEL</div><div class="metric-value" id="statLevel">1</div><div class="metric-foot">Keep earning XP to level up</div></article>
+   </div>
+   <section class="panel chart-panel"><div class="panel-head"><div class="panel-title">LAST 7 DAYS</div><span class="small-muted">QUEST COMPLETIONS</span></div><div id="weeklyChart" class="weekly-chart"></div></section>
+   <section class="panel"><div class="panel-head"><div class="panel-title">ACTIVITY SUMMARY</div></div><div class="activity-summary" id="activitySummary"></div></section>
+  </section>
+
   <section class="content" id="skillPage">
    <section class="welcome">
     <div class="eyebrow">YOUR SKILL TREE</div>
-    <p>Explore your branches, complete practical challenges and earn XP. Your progress is saved on this device.</p>
+    <p>Explore skills, complete practical challenges and earn XP. Your progress is saved on this device.</p>
    </section>
    <div class="skill-toolbar">
-    <button class="skill-tool primary" id="treeHome">⌂ Main map</button>
-    <button class="skill-tool" id="treeBackup">Backup progress</button>
-    <button class="skill-tool" id="treeRestore">Restore backup</button>
+    <button class="skill-tool primary" id="treeHome">⌂ Main Map</button>
+    <button class="skill-tool" id="treeBackup">Backup Progress</button>
+    <button class="skill-tool" id="treeRestore">Restore Backup</button>
     <button class="skill-tool" id="treeInstall" hidden>＋ Install app</button>
     <input id="treeFile" type="file" accept="application/json" hidden>
    </div>
-   <p class="skill-install-help" id="treeInstallHelp">To install: browser menu ⋮ → “Install app” or “Add to Home screen”.</p>
+   <p class="skill-install-help" id="treeInstallHelp">To install: open your browser menu ⋮ and choose “Install app” or “Add to Home screen”.</p>
    <div class="skill-mapbox">
-    <div class="skill-maptitle" id="skillMapTitle">WORLD TREE / MAIN PATH</div>
-    <div class="skill-hint">Tap a node<br>Explore the tree</div>
+    <div class="skill-maptitle" id="skillMapTitle">SKILL TREE / OVERVIEW</div>
+    <div class="skill-hint">Tap a skill<br>Explore your progress</div>
     <svg class="skill-map" id="skillMap" viewBox="0 0 360 570" role="img" aria-label="Branching skill tree"></svg>
    </div>
    <div class="skill-legend"><span><i class="skill-dot"></i> Available</span><span><i class="skill-dot done"></i> Completed</span><span><i class="skill-dot lock"></i> Locked</span><span><i class="skill-dot sel"></i> Selected</span></div>
-   <section class="panel skill-detail" id="skillDetail"><span class="skill-tag">WELCOME</span><h2>Select a node</h2><p class="small-muted">Tap a main branch around the character to explore the skill tree.</p></section>
-   <p class="skill-small">XP comes only from completed tasks. No XP boosts. Back up your progress before clearing browser data.</p>
+   <section class="panel skill-detail" id="skillDetail"><span class="skill-tag">WELCOME</span><h2>Select a skill</h2><p class="small-muted">Choose a skill to explore its challenges.</p></section>
+   <p class="skill-small">XP is earned by completing challenges. Back up your progress before clearing browser data.</p>
   </section>
  </main>
 </div>
-<nav class="mobile-nav" aria-label="Mobil menü">
+<nav class="mobile-nav" aria-label="Mobile menu">
  <button class="active" data-page="Dashboard"><span>⌂</span>Home</button>
  <button data-page="Tasks"><span>☑</span>Tasks</button>
  <button data-page="Projects"><span>▱</span>Projects</button>
@@ -254,11 +332,13 @@ function notify(message){toast.textContent=message;toast.style.display='block';c
 let activePage='Dashboard';
 function showPage(page){
  activePage=page;
- document.getElementById('skillPage').style.display=page==='Skills'?'block':'none';
- document.querySelector('.content:not(#skillPage)').style.display=page==='Skills'?'none':'block';
+ const ids={Dashboard:'.main > .content:not(#skillPage):not(.life-page)',Tasks:'#tasksPage',Skills:'#skillPage',Statistics:'#statisticsPage'};
+ document.querySelectorAll('.main > .content').forEach(el=>el.style.display='none');
+ const target=ids[page]; if(target){const el=document.querySelector(target);if(el)el.style.display='block';}
  document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
- if(page!=='Dashboard'&&page!=='Skills') notify(page+' page will be added in a later version.');
  if(page==='Skills') treeRender();
+ if(page==='Tasks') renderQuests();
+ if(page==='Statistics') renderStatistics();
  window.scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelectorAll('[data-page]').forEach(button=>button.addEventListener('click',()=>showPage(button.dataset.page)));
@@ -331,6 +411,16 @@ const data=[
 {id:"speedboss",label:"HIZ BOSS",desc:"Tutarlılık",children:[{id:"ty2",label:"10 test",task:"60 saniyelik 10 test yap. Son 5 testin ortalaması ilk 5 testten düşük olmasın; doğruluk %96+ olsun.",goal:"10 test + koşullar",xp:70,boss:true}]}
 ]}
 ];
+
+const TREE_EN={"Fiziksel güç ağacı": "Physical skill tree", "İtiş gücü ve kontrollü şınav": "Pushing strength and controlled push-ups", "Duvar şınavı": "Wall push-up", "Duvar şınavı 2×8 yap. Vücudunu düz tut, kontrollü inip kalk. Set arası 60–90 saniye dinlen.": "Perform 2×8 wall push-ups. Keep your body aligned and move with control. Rest 60–90 seconds between sets.", "2 set × 8 temiz tekrar": "2 sets × 8 controlled reps", "Eğimli şınav": "Incline push-up", "Uygun yüksek ve sabit bir yüzeyde eğimli şınav 2×6 yap. Form bozulursa daha yüksek yüzeye dön.": "Perform 2×6 incline push-ups using a stable elevated surface. If your form slips, use a higher surface.", "2×6 kontrollü tekrar": "2×6 controlled reps", "Postür ve sırt kontrolü": "Posture and back control", "Kürek kemiği kontrolü": "Shoulder blade control", "Ayakta kürek kemiklerini nazikçe geriye-aşağı alıp bırak. 2×10 tekrar; omuzları kulaklara çekme.": "Gently draw your shoulder blades back and down, then release. Do 2×10 reps without shrugging.", "2×10 kontrollü tekrar": "2×10 controlled reps", "Bird-dog": "Bird-dog", "Dört ayak pozisyonunda karşı kol ve bacağı uzat. Her tarafta 2×6 tekrar; belini döndürme.": "From an all-fours position, extend the opposite arm and leg. Do 2×6 per side without rotating your lower back.", "Her taraf 2×6": "2×6 per side", "Omuz stabilitesi": "Shoulder stability", "Duvar kaydırma": "Wall slides", "Sırtın duvara yakınken kollarını kontrollü biçimde yukarı-aşağı kaydır. Ağrısız aralıkta 2×8.": "Stand with your back near a wall and slide your arms up and down with control. Do 2×8 in a comfortable range.", "2×8 ağrısız tekrar": "2×8 comfortable reps", "Kol kasları alt ağacı": "Arm strength skills", "Dirsek bükme kuvveti": "Elbow flexion strength", "Hafif dambılla biceps curl 2×8 yap. Dirseklerini gövdene yakın tut, sallanma yapma.": "Perform 2×8 light dumbbell curls. Keep your elbows near your sides and avoid swinging.", "2×8 kontrollü tekrar": "2×8 controlled reps", "Kol arka bölgesi": "Triceps strength", "Duvara dönük dur, ellerini omuz hizasına koy. Dirsekleri kontrollü büküp it. 2×10 tekrar.": "Face a wall and place your hands at shoulder height. Bend and extend your elbows with control for 2×10 reps.", "2×10 temiz tekrar": "2×10 clean reps", "Bilek çevresi kontrolü": "Wrist control", "Ön kolunu destekle, bileğini düz ve rahat tutarak elini yavaşça açıp kapat. 2×10; ağrı olursa bırak.": "Support your forearm and slowly open and close your hand while keeping your wrist neutral. Do 2×10; stop if uncomfortable.", "2×10 rahat hareket": "2×10 comfortable reps", "Havlu sıkma": "Towel squeeze", "Yumuşak havluyu hafif kuvvetle 5 saniye sıkıp bırak. 5 tekrar; bilekte ağrı veya uyuşma olmamalı.": "Gently squeeze a soft towel for five seconds, then release. Repeat five times; stop if you feel pain or numbness.", "5 rahat tekrar": "5 comfortable reps", "Alt vücut denge ve kuvvet": "Lower-body balance and strength", "Sandalyeye squat": "Chair squat", "Sabit sandalyeye kontrollü otur-kalk 2×8 yap. Dizlerin ayak yönünde kalsın.": "Perform 2×8 controlled sit-to-stands from a stable chair. Keep your knees aligned with your feet.", "Destek alarak topuklarını kaldırıp indir. 2×10 tekrar; hareketi zıplamadan yap.": "Use support as needed and raise and lower your heels for 2×10 reps. Avoid bouncing.", "3×3 çözüm ağacı": "3×3 solving progression", "Beyaz artı": "White cross", "İlk iki katman": "First two layers", "Üst yüz yönlendirme": "Orient the last layer", "Son katman permütasyonu": "Permute the last layer", "10 çözüm denemesi": "10 solve attempts", "Kalem kontrol ve akış": "Pen control and flow", "Yavaş ve güvenli koordinasyon": "Slow, controlled coordination", "Kalemi fırlatma veya yüzüne yaklaştırma.": "Do not throw the pen or bring it near your face.", "Hareketleri bağlama": "Linking movements", "Bildiğin iki güvenli temel kalem hareketini yavaşça arka arkaya bağla. 10 denemeden 5'inde kalemi düşürmeden bitir.": "Slowly connect two basic pen movements you already know. Complete five out of ten attempts without dropping the pen.", "5 temiz geçiş": "5 clean transitions", "30 saniyelik akış": "30-second flow", "Nota okuma ve çalma": "Reading and playing music", "Porte ve anahtarlar": "Staff and clefs", "Ritim ve müzikal kontrol": "Rhythm and musical control", "Kolay seviyede 8 ölçülük bir parçayı 60 BPM'de üç kez durmadan çal. Hatalı ölçüleri not al ve yavaşça tekrar et.": "Play an easy eight-bar piece at 60 BPM three times without stopping. Note difficult bars and practise them slowly.", "3 kesintisiz deneme": "3 uninterrupted attempts", "Kodlama ve proje ağacı": "Programming and projects", "Girdi, koşul, döngü": "Input, conditions and loops", "İsim ve yaş alan Python programı yaz. Yaşı sayıya çevirip 5 yıl sonraki yaşı yazdır; hatalı girişe uyarı ver.": "Write a Python program that asks for a name and age, converts the age to a number, prints the age in five years, and handles invalid input.", "3 testte hatasız": "Pass 3 tests", "0–100 puanı not aralığına çeviren program yaz. Sınır dışı değerleri reddet; 5 farklı test yap.": "Write a program that converts a score from 0–100 into a grade range. Reject out-of-range values and run five tests.", "5/5 test": "5/5 tests", "Uygulamalı mini projeler": "Practical mini-projects", "Python listesiyle eşya ekle, sil, ara ve listele özellikleri olan terminal envanteri yaz. Aynı eşya iki kez eklenmesin.": "Build a terminal inventory using a Python list. Add, remove, search and list items; prevent duplicates.", "4 özellik + 5 test": "4 features + 5 tests", "Görev ekleme, tamamlandı işaretleme, silme ve listeleme özellikli terminal uygulaması yaz. Verileri JSON'a kaydet ve tekrar açınca yükle.": "Build a terminal task manager with add, complete, delete and list features. Save data to JSON and load it on restart.", "Tüm özellikler çalışıyor": "All features working", "Tahta görüşü ve hesaplama": "Board vision and calculation", "Çatal, şiş, açmaz": "Forks, skewers and pins", "Seviyene uygun 15 taktik çöz. Her hamleden önce rakibin tehdidini söyle; yanlış yaptıklarını yeniden çöz.": "Solve 15 tactics at your level. Identify your opponent's threat before each move and retry mistakes.", "12/15 doğru": "12/15 correct", "Kendi oyununu incele": "Review your own games", "Kendi oyunlarından 3 kritik pozisyon seç. Her birinde 3 aday hamle yaz, varyantları hesapla, sonra motorla kontrol et.": "Choose three critical positions from your games. Write three candidate moves for each, calculate variations, then check with an engine.", "3 yazılı analiz": "3 written analyses", "Kana ve okuma": "Kana and reading", "Hiragana ve katakana": "Hiragana and katakana", "Temel hiragana karakterlerini karışık sırada oku. 40 soruluk testte en az 35 doğru yap.": "Read basic hiragana characters in random order. Score at least 35 correct in a 40-question test.", "35/40 doğru": "35/40 correct", "Temel katakana karakterlerini karışık sırada oku. 40 soruluk testte en az 32 doğru yap.": "Read basic katakana characters in random order. Score at least 32 correct in a 40-question test.", "32/40 doğru": "32/40 correct", "Kısa metin": "Short passage", "Daha önce görmediğin kısa N5 metnini sözlüksüz oku. Ana fikri Türkçe yaz; sonra 5 yeni kelimeyi çıkar.": "Read a short, unfamiliar N5 passage without a dictionary. Write its main idea in English, then identify five new words.", "Ana fikir + 5 kelime": "Main idea + 5 words", "Dinleme, yazma ve konuşma": "Listening, writing and speaking", "Dinleme": "Listening", "3–5 dakikalık B1/B2 video izle. Altyazısız 10 bilgi yaz; sonra kontrol et.": "Watch a 3–5 minute B1/B2 video. Write down ten facts without subtitles, then check them.", "7/10 bilgi doğru": "7/10 facts correct", "Özet yazma": "Summary writing", "5–8 dakikalık İngilizce içerik izle. 150–200 kelimelik özet yaz ve 5 yeni kelimeyi kontrol et.": "Watch 5–8 minutes of English content. Write a 150–200 word summary and review five new words.", "Özet + 5 kelime": "Summary + 5 words", "Yazma hızı ve doğruluk": "Typing speed and accuracy", "Önce temiz yazım": "Accuracy before speed", "30 saniyelik 5 yazma testi yap. Ortalama doğruluğun en az %96 olsun.": "Take five 30-second typing tests. Maintain at least 96% average accuracy.", "5 test ort. %96+": "5 tests, 96%+ average", "Tutarlılık": "Consistency", "Son 5 testin ortalaması ilk 5 testten düşük olmasın; doğruluk %96+ olsun.": "Take ten 60-second tests. Your last five-test average must be at least as high as the first five, with 96%+ accuracy.", "10 test + koşullar": "10 tests + criteria", "RUBİK KÜPÜ": "RUBIK'S CUBE", "PİYANO": "PIANO", "PROGRAMLAMA": "PROGRAMMING", "JAPONCA": "JAPANESE", "İNGİLİZCE": "ENGLISH", "SATRANÇ": "CHESS", "BACAK": "LEGS", "GÖĞÜS": "CHEST", "SIRT": "BACK", "OMUZ": "SHOULDERS", "KOLLAR": "ARMS", "ÖN KOL": "FOREARMS", "KAS": "STRENGTH", "BICEPS": "BICEPS", "TRICEPS": "TRICEPS", "NOTA OKUMA": "NOTE READING", "ESERLER": "PIECES", "PYTHON TEMEL": "PYTHON BASICS", "TAKTİK": "TACTICS", "OKUMA BOSS": "READING BOSS", "DİNLEME": "LISTENING", "YAZMA BOSS": "WRITING BOSS", "DOĞRULUK": "ACCURACY", "HIZ BOSS": "SPEED BOSS", "KONTROL": "CONTROL", "AKIŞ": "FLOW"};
+function translateTree(nodes){
+ for(const n of nodes){
+  for(const k of ['label','desc','task','goal']) if(typeof n[k]==='string'&&TREE_EN[n[k]]) n[k]=TREE_EN[n[k]];
+  if(n.children) translateTree(n.children);
+ }
+}
+translateTree(data);
+
 let state={xp:0,done:[],path:[],selected:null};
 try{state={...state,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){}
 if(!Array.isArray(state.done))state.done=[];
@@ -355,7 +445,7 @@ function makeTreeLayout(){
  let svg=document.getElementById("skillMap"),html="";
  let root=state.path.length?findNode(state.path[state.path.length-1]):null;
  let nodes=root?(root.children||[]):data;
- document.getElementById("skillMapTitle").textContent=root?root.label+" / SKILL BRANCH":"WORLD TREE / MAIN PATH";
+ document.getElementById("skillMapTitle").textContent=root?root.label+" / SKILL CATEGORY":"SKILL TREE / OVERVIEW";
  html+=`<defs><radialGradient id="skillAura"><stop stop-color="#a78bfa" stop-opacity=".25"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient></defs><circle cx="180" cy="285" r="96" fill="url(#skillAura)"/>`;
  const positions=nodes.length<=3?[[180,115],[75,390],[285,390]]:nodes.length<=5?[[180,92],[65,235],[295,235],[105,440],[255,440]]:nodes.map((_,i)=>[180+135*Math.cos(-Math.PI/2+2*Math.PI*i/nodes.length),285+205*Math.sin(-Math.PI/2+2*Math.PI*i/nodes.length)]);
  html+='<g class="skill-links">';
@@ -369,29 +459,29 @@ function makeTreeLayout(){
  svg.innerHTML=html;
  svg.querySelectorAll("[data-id]").forEach(el=>{
   let n=findNode(el.dataset.id);
-  el.addEventListener("click",()=>selectTreeNode(n));
+  el.addEventListener("click",()=>{if(n.children)enter(n);else selectTreeNode(n)});
   el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectTreeNode(n)}});
  });
 }
 function selectTreeNode(n){
  state.selected=n.id;save();makeTreeLayout();
  let has=!!n.children,done=isDone(n),detail=document.getElementById("skillDetail");
- detail.innerHTML=`<span class="skill-tag">${n.boss?"☠ BOSS NODE":has?"BRANCH NODE":"CHALLENGE NODE"}</span><h2>${n.emoji||"◆"} ${n.label}</h2><p class="small-muted">${n.desc||"Complete this challenge to progress."}</p>${has?`<div class="skill-task"><strong>This branch has ${n.children.length} sub-nodes.</strong><p>Open it to explore the next skill layer and its challenges.</p></div><div class="skill-actions"><button class="skill-action" id="treeExpand">OPEN BRANCH →</button></div>`:`<div class="skill-task"><strong>PRACTICAL TASK</strong><p>${n.task||"Task details coming soon."}</p><strong>SUCCESS CRITERIA</strong><p>${n.goal||"Complete the task as described."}</p><strong>REWARD</strong><p>+${n.xp||0} XP ${n.boss?" · BOSS REWARD":""}</p></div>${done?'<p class="small-muted">Completed. Your progress is saved on this device.</p>':`<div class="skill-actions"><button class="skill-action" id="treeClaim">MARK COMPLETE · +${n.xp||0} XP</button></div>`}`}<div class="skill-actions"><button class="skill-action alt" id="treeBack">${state.path.length?"← BACK TO PARENT":"Back to map"}</button></div><p class="skill-small">Only mark a task complete after doing it. Boss attempts do not erase progress.</p>`;
+ detail.innerHTML=`<span class="skill-tag">${n.boss?"☠ BOSS NODE":has?"SKILL CATEGORY":"CHALLENGE"}</span><h2>${n.emoji||"◆"} ${n.label}</h2><p class="small-muted">${n.desc||"Complete this challenge to progress."}</p>${has?`<div class="skill-task"><strong>This branch has ${n.children.length} sub-nodes.</strong><p>Open it to explore the next skill layer and its challenges.</p></div><div class="skill-actions"><button class="skill-action" id="treeExpand">OPEN →</button></div>`:`<div class="skill-task"><strong>CHALLENGE</strong><p>${n.task||"Task details coming soon."}</p><strong>COMPLETION CRITERIA</strong><p>${n.goal||"Complete the task as described."}</p><strong>REWARD</strong><p>+${n.xp||0} XP ${n.boss?" · BOSS REWARD":""}</p></div>${done?'<p class="small-muted">Completed. Your progress is saved on this device.</p>':`<div class="skill-actions"><button class="skill-action" id="treeClaim">COMPLETE · +${n.xp||0} XP</button></div>`}`}<div class="skill-actions"><button class="skill-action alt" id="treeBack">${state.path.length?"← BACK":"Back to Map"}</button></div><p class="skill-small">Only complete a challenge after doing it. Your progress is saved locally.</p>`;
  if(!has&&!canOpenAtLevel(n)){
-  detail.innerHTML=`<span class="skill-tag">LOCKED NODE</span><h2>🔒 ${n.label}</h2><p class="small-muted">Complete the previous task in this branch first.</p><div class="skill-task"><strong>Required step</strong><p>Finish the previous node to unlock this challenge.</p></div><button class="skill-action alt" id="treeBack">← BACK</button>`;
+  detail.innerHTML=`<span class="skill-tag">LOCKED NODE</span><h2>🔒 ${n.label}</h2><p class="small-muted">Complete the previous challenge in this skill category first.</p><div class="skill-task"><strong>Required challenge</strong><p>Complete the previous challenge to unlock this one.</p></div><button class="skill-action alt" id="treeBack">← BACK</button>`;
   document.getElementById("treeBack").onclick=()=>{if(state.path.length)treeBack();else treeRender()};return;
  }
- if(has)document.getElementById("treeExpand").onclick=()=>enter(n);
+ if(has){const expand=document.getElementById("treeExpand");if(expand)expand.onclick=()=>enter(n);}
  if(!has&&!done)document.getElementById("treeClaim").onclick=()=>{
-  state.done.push(n.id);state.xp+=(n.xp||0);save();treeToast(n.boss?"BOSS DEFEATED!":"Task completed! +"+n.xp+" XP");treeRender();selectTreeNode(n);
+  state.done.push(n.id);state.xp+=(n.xp||0);save();treeToast(n.boss?"BOSS CHALLENGE CLEARED!":"Challenge completed! +"+n.xp+" XP");treeRender();selectTreeNode(n);
  };
- document.getElementById("treeBack").onclick=()=>{if(state.path.length)treeBack();else{state.selected=null;save();document.getElementById("skillDetail").innerHTML='<span class="skill-tag">WORLD TREE</span><h2>Skill map</h2><p class="small-muted">Select a node to explore its branch.</p>'}};
+ document.getElementById("treeBack").onclick=()=>{if(state.path.length)treeBack();else{state.selected=null;save();document.getElementById("skillDetail").innerHTML='<span class="skill-tag">SKILL TREE</span><h2>Skill map</h2><p class="small-muted">Select a skill to explore its branch.</p>'}};
  syncLifeStats();
 }
 function treeRender(){
  syncLifeStats();makeTreeLayout();
  if(state.selected){let n=findNode(state.selected);if(n)selectTreeNode(n)}
- else document.getElementById("skillDetail").innerHTML='<span class="skill-tag">WORLD TREE</span><h2>Select a node</h2><p class="small-muted">The character in the center represents you. Tap a main branch to explore its sub-skills and challenges.</p>';
+ else document.getElementById("skillDetail").innerHTML='<span class="skill-tag">SKILL TREE</span><h2>Select a skill</h2><p class="small-muted">The character in the center represents you. Choose a skill to explore its challenges.</p>';
 }
 function syncLifeStats(){
  const xp=state.xp,level=1+Math.floor(xp/250),done=state.done.length;
@@ -426,6 +516,92 @@ document.getElementById("treeInstall").onclick=async()=>{
 };
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;document.getElementById("treeInstall").hidden=false});
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+
+const QUEST_KEY='lifeos.quests.v3';
+const DAY_MS=86400000;
+const dailySeed=[
+ {id:'d1',name:'Focused Session',desc:'Complete one uninterrupted 25-minute learning session.',target:1,xp:25},
+ {id:'d2',name:'Skill Practice',desc:'Spend at least 20 minutes practising one skill.',target:1,xp:20},
+ {id:'d3',name:'Knowledge Check',desc:'Write down three things you learned today.',target:3,xp:15},
+ {id:'d4',name:'Daily Review',desc:'Review your tasks and plan the next day.',target:1,xp:15}
+];
+const weeklySeed=[
+ {id:'w1',name:'Consistency Builder',desc:'Complete five focused learning sessions this week.',target:5,xp:90},
+ {id:'w2',name:'Skill Milestone',desc:'Complete four skill-practice sessions this week.',target:4,xp:80},
+ {id:'w3',name:'Project Progress',desc:'Make three meaningful improvements to an active project.',target:3,xp:100},
+ {id:'w4',name:'Weekly Reflection',desc:'Write one review of your progress and next steps.',target:1,xp:50}
+];
+const extremeSeed=[
+ {id:'x1',name:'! The Impossible Checklist',desc:'Complete every daily quest on seven consecutive days.',target:7,xp:250,period:'weekly'},
+ {id:'x2',name:'! Skill Marathon',desc:'Complete 12 focused skill sessions in one week.',target:12,xp:300,period:'weekly'},
+ {id:'x3',name:'! The Grandmaster Week',desc:'Complete all weekly quests and at least 10 daily quests.',target:14,xp:500,period:'weekly'}
+];
+function localDay(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function mondayKey(d=new Date()){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return localDay(x)}
+function freshPeriod(){return {dailyKey:localDay(),weeklyKey:mondayKey(),daily:{},weekly:{},extreme:{},history:{},xp:0,completedTotal:0}}
+let questState=freshPeriod();
+try{questState={...questState,...JSON.parse(localStorage.getItem(QUEST_KEY)||'{}')}}catch(e){}
+function saveQuests(){localStorage.setItem(QUEST_KEY,JSON.stringify(questState))}
+function rolloverQuests(){
+ const today=localDay(),week=mondayKey();
+ if(questState.dailyKey!==today){questState.dailyKey=today;questState.daily={};}
+ if(questState.weeklyKey!==week){questState.weeklyKey=week;questState.weekly={};questState.extreme={};}
+ saveQuests();
+}
+function nextMidnight(){const n=new Date();n.setHours(24,0,0,0);return n}
+function nextMonday(){const n=new Date();n.setHours(0,0,0,0);n.setDate(n.getDate()+((8-n.getDay())%7||7));return n}
+function countdown(ms){let s=Math.max(0,Math.floor(ms/1000)),d=Math.floor(s/86400);s%=86400;let h=Math.floor(s/3600);s%=3600;let m=Math.floor(s/60);s%=60;return (d?d+'d ':'')+[h,m,s].map(v=>String(v).padStart(2,'0')).join(':')}
+function recordQuestCompletion(id,period,xp){
+ const key=localDay();questState.history[key]=(questState.history[key]||0)+1;
+ questState.xp+=xp;questState.completedTotal++;
+ if(period==='daily'&&id==='d1')questState.extreme.d1=(questState.extreme.d1||0)+1;
+ saveQuests();
+}
+function renderMission(q,period){
+ const store=period==='daily'?questState.daily:period==='weekly'?questState.weekly:questState.extreme;
+ const count=Math.min(q.target,store[q.id]||0),done=count>=q.target;
+ const card=document.createElement('article');card.className='mission'+(done?' mission-done':'');
+ card.innerHTML=`<div class="mission-top"><div><div class="mission-name">${period==='extreme'?'<span class="extreme-mark">!</span>':''}${q.name.replace(/^!\s*/,'')}</div><div class="mission-desc">${q.desc}</div></div><span class="pill ${done?'low':'medium'}">${done?'COMPLETED':'+'+q.xp+' XP'}</span></div><div class="mission-progress"><span style="width:${count/q.target*100}%"></span></div><div class="mission-controls"><button class="counter-btn minus" ${count===0||done?'disabled':''}>−</button><span class="counter-value">${count} / ${q.target}</span><button class="counter-btn plus" ${done?'disabled':''}>+</button><span class="small-muted">${done?'Reward claimed':q.target-count+' to go'}</span></div>`;
+ const minus=card.querySelector('.minus'),plus=card.querySelector('.plus');
+ minus.onclick=()=>{store[q.id]=Math.max(0,count-1);saveQuests();renderQuests()};
+ plus.onclick=()=>{store[q.id]=Math.min(q.target,count+1);if(store[q.id]===q.target)recordQuestCompletion(q.id,period,q.xp);else saveQuests();renderQuests()};
+ return card;
+}
+function renderQuests(){
+ rolloverQuests();
+ const daily=document.getElementById('dailyQuestList'),weekly=document.getElementById('weeklyQuestList'),extreme=document.getElementById('extremeQuestList');
+ if(!daily)return;
+ daily.innerHTML='';weekly.innerHTML='';extreme.innerHTML='';
+ dailySeed.forEach(q=>daily.appendChild(renderMission(q,'daily')));
+ weeklySeed.forEach(q=>weekly.appendChild(renderMission(q,'weekly')));
+ extremeSeed.forEach(q=>extreme.appendChild(renderMission(q,'extreme')));
+ const count=(arr,obj)=>arr.filter(q=>(obj[q.id]||0)>=q.target).length;
+ document.getElementById('dailyProgress').textContent=count(dailySeed,questState.daily)+' / '+dailySeed.length+' completed';
+ document.getElementById('weeklyProgress').textContent=count(weeklySeed,questState.weekly)+' / '+weeklySeed.length+' completed';
+ document.getElementById('dailyXp').textContent=dailySeed.reduce((s,q)=>s+((questState.daily[q.id]||0)>=q.target?q.xp:0),0)+' XP earned';
+ document.getElementById('weeklyXp').textContent=weeklySeed.reduce((s,q)=>s+((questState.weekly[q.id]||0)>=q.target?q.xp:0),0)+' XP earned';
+ document.getElementById('dailyReset').textContent='RESET IN '+countdown(nextMidnight()-new Date());
+ document.getElementById('weeklyReset').textContent='RESET IN '+countdown(nextMonday()-new Date());
+}
+function renderStatistics(){
+ rolloverQuests();
+ const el=id=>document.getElementById(id);
+ el('statTotalXp').textContent=(questState.xp+(state.xp||0)).toLocaleString('en-US');
+ el('statQuests').textContent=questState.completedTotal;
+ el('statSkills').textContent=state.done.length;
+ el('statLevel').textContent=1+Math.floor(((questState.xp+(state.xp||0))/250));
+ const chart=el('weeklyChart');chart.innerHTML='';
+ const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];let total=0;
+ for(let i=6;i>=0;i--){
+  const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);const key=localDay(d),v=questState.history[key]||0;total+=v;
+  const item=document.createElement('div');item.className='chart-day';
+  item.innerHTML=`<div class="chart-count">${v}</div><div class="chart-bar-wrap"><div class="chart-bar" style="height:${Math.max(3,v/Math.max(1,...Object.values(questState.history))*100)}%"></div></div><div class="chart-label">${days[d.getDay()]}</div>`;
+  chart.appendChild(item);
+ }
+ el('activitySummary').innerHTML=`<div class="activity-item"><b>${total}</b><span>Completions in the last 7 days</span></div><div class="activity-item"><b>${Object.keys(questState.history).length}</b><span>Active days recorded</span></div><div class="activity-item"><b>${questState.xp.toLocaleString('en-US')}</b><span>XP from quests</span></div>`;
+}
+rolloverQuests();setInterval(()=>{if(activePage==='Tasks')renderQuests()},1000);
+
 syncLifeStats();
 </script>
 </body>
