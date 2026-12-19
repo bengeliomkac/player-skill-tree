@@ -1,18 +1,10 @@
 {
-  "name": "Player Skill Tree",
-  "short_name": "Skill Tree",
-  "description": "Dark Realm RPG beceri ağacı, boss meydan okumaları ve nota okuma antrenmanı.",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#050505",
-  "theme_color": "#050505",
-  "icons": [
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  "name":"Dark Realm — Skill Tree",
+  "short_name":"Dark Realm",
+  "start_url":"./",
+  "display":"standalone",
+  "background_color":"#08080d",
+  "theme_color":"#08080d",
+  "description":"Gerçek görevler, dallanan beceri ağacı ve boss savaşları.",
+  "icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
